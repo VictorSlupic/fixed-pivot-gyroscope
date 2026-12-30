@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a gyroscope rise on a fixed pivot?</title>
+<meta name="description" content="Run a Newtonian simulation of a spinning gyroscope. Change the frame, bearing drag and load placement to see when the axle rises.">
+<meta property="og:title" content="Can a gyroscope rise on a fixed pivot?">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Compare a centered mass with a rim weight in an interactive Newtonian simulation. Inspect the energy balance, equations and data.">
+<meta property="og:url" content="https://victorslupic.github.io/fixed-pivot-gyroscope/">
+<meta property="og:image" content="https://victorslupic.github.io/fixed-pivot-gyroscope/Gyroscope.png">
+<meta property="og:image:alt" content="Plot of simulated gyroscope tilt with a centered weight and a rim weight.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#066c64">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23066c64'/%3E%3Cg transform='rotate(32 16 16)' stroke='white' stroke-width='2' fill='none'%3E%3Cpath d='M16 3V29'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#142c39;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:28px 20px}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:6px 0 7px}h2{font-size:16px;margin:0 0 4px}p{margin:6px 0 14px}small,.sub,header p{color:#506772}small,.sub{font-size:13px}
+.kicker{color:#006e63;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+header,.row,.keys{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.panel{background:white;border:1px solid #d5dfe4;border-radius:16px;margin:14px 0;padding:18px}
+.controls{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:14px;margin-bottom:16px}
+label{color:#475f6d;font-size:13px;font-weight:600;display:block}
+button,select{font:inherit;background:white;color:#163747;border:1px solid #bfced4;border-radius:8px;padding:9px 10px;cursor:pointer;min-height:40px}
+select{display:block;width:100%;margin-top:5px;font-weight:500;font-size:14px}button:hover,select:hover{border-color:#087a70}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #48bcae}
+#play{color:white;background:#066c64;border-color:#066c64;width:115px;font-weight:600}
+.view{display:grid;grid-template-columns:minmax(265px, .87fr) minmax(0,1.8fr);gap:20px;align-items:center}.diagram{background:#edf4f5;border-radius:11px;padding:12px;text-align:center}.diagram svg{width:100%;display:block;max-height:250px;overflow:visible}
+canvas{display:block;width:100%;height:258px;touch-action:pan-y;cursor:crosshair}
+.keys{justify-content:flex-start;font-size:12px;margin-top:3px;gap:5px 16px}.keys span:before{content:'';display:inline-block;width:17px;border-top:3px solid #09776c;vertical-align:middle;margin-right:5px}.keys .dry:before{border-color:#b86815;border-top-style:dashed}.keys .bare:before{border-color:#6b6e93;border-top-style:dotted}
+.now{font-size:22px;font-weight:700;letter-spacing:-.03em}.row{justify-content:flex-start}.playback{border-top:1px solid #dce5e8;margin-top:18px;padding-top:14px}input[type=range]{accent-color:#057368;flex:1;min-width:100px;cursor:pointer}output{min-width:68px}#speed{width:auto;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{background:#f5f7f8;border-radius:8px;padding:10px 12px}.stat strong{font-size:20px;display:block;letter-spacing:-.03em}#outcome{font-size:16px;font-weight:600;color:#075f57;margin:14px 0 0}
+summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}code{overflow-wrap:anywhere}#audit{color:#506772;font-size:13px}
+@media(max-width:720px){.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.view{grid-template-columns:minmax(0,1fr)}main{padding:18px 10px}.panel{padding:12px}.diagram svg{max-height:185px}canvas{height:217px}.playback input{flex:1 0 100%;order:-1;width:100%}.row{gap:7px}.stat strong{font-size:17px}button{font-size:13px}#play{width:auto}.controls{gap:10px}select{font-size:13px}header{gap:0}}
+</style></head>
+<body><main>
+<header><div><div class="kicker">Rigid body mechanics &nbsp; / &nbsp; numerical experiment</div>
+<h1>Can a gyroscope rise on a fixed pivot?</h1>
+<p>Gravity, a spinning wheel and a freely turning frame. The support supplies no torque.</p></div>
+<div class="row"><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope#readme">Equations &amp; code</a><button id="reset">Reset inputs</button></div></header>
+<noscript>Enable JavaScript to run the simulation, or <a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/Gyroscope.png">view the comparison plot</a>.</noscript>
+<section class="panel">
+<div class="controls">
+<label>Frame and load<select id="load">
+<option value="rim">7.24 g on one side</option>
+<option value="axial">7.24 g centered on axle</option>
+<option value="split">3.62 g on each side</option>
+<option value="bare">Frame only, two hoops</option>
+<option value="sym">Frame only, axisymmetric</option></select></label>
+<label>Rotor speed (rpm)<select id="spin"><option>6000</option><option>8000</option><option selected>10000</option><option>12000</option></select></label>
+<label>Start from vertical<select id="angle"><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option><option value="70" selected>70°</option></select></label>
+<label>Bearing drag (µN·m·s)<select id="drag"><option value="0">0 · off</option><option>0.25</option><option>0.5</option><option>0.75</option><option value="1" selected>1.00</option><option>1.25</option></select></label>
+</div>
+<div class="view">
+<div class="diagram">
+<div id="angleNow" class="now">—</div><div class="sub">Tilt from vertical</div>
+<svg viewBox="0 0 270 265" role="img" aria-label="Side view following the axle as it precesses. The gold marker is the added load, and the cross marks the combined center of mass.">
+<defs><linearGradient id="disk"><stop stop-color="#335b70"/><stop offset=".35" stop-color="#91b5c3"/><stop offset=".7" stop-color="#47728a"/><stop offset="1" stop-color="#234b63"/></linearGradient></defs>
+<g id="rig" transform="translate(103,173)">
+<path d="M0 -163V55" stroke="#788c97" stroke-dasharray="4 5"/>
+<path id="arc" fill="none" stroke="#09776c" stroke-width="2"/>
+<path id="startLine" stroke="#718496" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M-34 74H34M-26 72L0 55L26 72M0 55V0" fill="none" stroke="#527180" stroke-width="6" stroke-linecap="round"/>
+<g id="shaft">
+<path d="M0 0V-153" stroke="#1b4357" stroke-width="5"/>
+<ellipse id="hoop" cx="0" cy="-90" rx="60" ry="62.5" fill="none" stroke="#5d7c89" stroke-width="4"/>
+<rect x="-53" y="-102" width="106" height="24" rx="4" fill="url(#disk)"/>
+<path d="M-63 -90H63" stroke="#163a4e" stroke-width="5" stroke-linecap="round"/>
+<circle id="massA" cy="-90" r="7" fill="#eea130" stroke="#714b14" stroke-width="1.5"/>
+<circle id="massB" cy="-90" r="6" fill="#eea130" stroke="#714b14" stroke-width="1.5"/>
+<g id="com"><circle r="6" fill="#fff" stroke="#133b4b"/><path d="M0 -5V5M-5 0H5" stroke="#133b4b" stroke-width="2"/></g>
+</g><circle r="7" fill="#173c4c" stroke="#fff" stroke-width="2"/>
+<text x="-14" y="12" font-size="12" text-anchor="end" fill="#365564">Pivot</text>
+</g></svg><div class="sub">Side view following precession · ⊕ mass center</div>
+</div>
+<div><h2 id="chartTitle">Tilt from vertical over 80 seconds</h2>
+<div class="keys"><span>Selected setup</span><span class="dry">Same load, no drag</span><span class="bare">No extra weight, same drag</span></div>
+<canvas id="chart" aria-label="Tilt over time, with an upright axle at the top. Use the time slider to inspect each point."></canvas>
+</div></div>
+<div class="row playback"><button id="play">Play ×5</button><button id="late">58 seconds</button><button id="best">Closest to vertical</button>
+<input id="time" type="range" min="0" max="80" step="0.001" value="0" aria-label="Simulation time in seconds"><output for="time" id="clock">0.00 s</output></div>
+<div class="stats">
+<div class="stat"><small>Height change</small><strong id="height">—</strong></div>
+<div class="stat"><small>Rotor spin</small><strong id="wheel">—</strong></div>
+<div class="stat"><small>Frame spin</small><strong id="frame">—</strong></div>
+<div class="stat"><small>Energy gained in lift</small><strong id="lift">—</strong></div>
+</div>
+<p id="outcome" aria-live="polite">Integrating the equations…</p>
+<p id="motion"></p>
+<div id="audit"></div>
+</section>
+<div class="row"><button id="csv">Save data (.csv)</button><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/Gyroscope.png">Comparison plot</a><span class="sub">Numerical model with illustrative inputs · no measured trajectory</span></div>
+<details class="panel"><summary>Mechanics, assumptions and sources</summary>
+<p>The pivot fixes a point without clamping the frame. The wheel starts spinning inside a stationary frame. Bearing torque is proportional to their relative spin. The rotor and housing feel opposite torques. There is no motor, air drag, pivot friction, prescribed precession or imposed tilt.</p>
+<p>A balanced, axisymmetric frame can spin up as the wheel slows. For that geometry the sum of gravitational and transverse kinetic energy is constant. A weight placed to one side lets gravity exert torque about the axle. It can oppose the frame's spin and couple rotor slowdown to a change in tilt. Gravity still supplies zero torque about the vertical. The rotor provides the energy.</p>
+<p>The gold dot marks the load in projection. The horizontal dashed line marks the starting height of the combined center of mass. Casing roll measures the angle of the load around the axle relative to the lowest point on the rim. It differs from the absolute spin rate shown above because the axle precesses. In the default run the casing rocks during most of the rise, then spins through full turns near vertical. The model does not reproduce a completely stationary casing.</p>
+<p>The 115.9 g rotor has axial inertia 55 × 10⁻⁶ kg·m² and estimated transverse inertia 29.3 × 10⁻⁶ kg·m² at its center. The 34.87 g frame is approximated by two thin perpendicular hoops of radius 31.25 mm. All centers start 45 mm along the axle from the pivot before adding weights. A rim load starts on the low side. The two-sided case splits the load evenly. The symmetric version averages the frame around the shaft.</p>
+<p>The baseline mass comes from <a href="https://www.youtube.com/watch?v=YbqSemNEw_Q">Experiment 26</a>. The added weight and release angle come from <a href="https://ecency.com/%40mes/mesexperiments-27-spin-friction-can-make-gyroscope-rise-from-steep-70-angle-no-casing-rotation">Experiment 27</a>. See also <a href="https://www.gyroscope.com/images/super/SuperManual9C-EN.pdf#page=7">the nominal rotor specifications</a> and <a href="https://ecency.com/%40mes/mesexperiments-15-gyroscopes-tend-to-rise-until-precession-rate-has-peaked-interesting">the pivot distance estimate</a>. The starting speed, exact load placement, bearing drag and frame geometry are assumptions. The comparison tests a mechanism. The ideal point can pull or push and permits unrestricted rotation, even where a physical stand would collide with the frame.</p>
+<p>Fourth-order Runge–Kutta integrates the angular momentum equations in the frame coordinates. The maximum step is 0.1 ms, reduced at fast frame spin. The graph samples 100 times per second and includes the precise closest point. Axial rates are absolute. The view tracks the axle in its moving vertical plane. The wheel's high-frequency rotation is omitted. All solver code is embedded below in the page source.</p>
+</details>
+</main>
+<script>
+/* SOLVER */
+const el=id=>document.getElementById(id);
+let run,dry,bare,clock=0,playing=false,then,handle,conf,peak=false;
+const cache=new Map();
+function solve(p){
+  const key=JSON.stringify(p);
+  if(cache.has(key))return cache.get(key);
+  const result=integrate({...p,samplesPerSec:100});
+  cache.set(key,result);
+  if(cache.size>7)cache.delete(cache.keys().next().value);
+  return result;
+}
+function recompute(){
+  pause();
+  const name=el('load').value;
+  const params={spin:+el('spin').value,tilt:+el('angle').value,cage:name!=='sym',beta:+el('drag').value*1e-6,
+        extra:['sym','bare'].includes(name)?0:0.00724,offset:['rim','split'].includes(name)?0.03125:0,split:name==='split'};
+  conf=params;
+  run=solve(params);dry=solve({...params,beta:0});bare=solve({...params,extra:0,offset:0,split:false});
+  let s=run.summary;
+  el('rig').setAttribute('transform',s.maxTilt>102?'translate(115,132) scale(0.74)':'translate(103,173)');
+  el('outcome').textContent='Closest tilt '+s.minTilt.toFixed(3)+'°'+(s.minTilt<params.tilt-0.01?' at '+s.at_s.toFixed(2)+' s':'')+
+    '   ·   Maximum lift '+s.maxRise_mm.toFixed(2)+' mm   ·   Final tilt '+s.endTilt.toFixed(1)+'°';
+  const defaultRun=name==='rim'&&params.spin===10000&&params.tilt===70&&params.beta===1e-6;
+  el('late').hidden=!defaultRun;
+  el('motion').hidden=!defaultRun;
+  if(defaultRun){
+    const early=run.series.slice(0,5801), roll=early.map(d=>Math.atan2(d.up_y,-d.up_x)/rad);
+    el('motion').textContent='At 58 s the tilt is '+early.at(-1).tilt_deg.toFixed(1)+'°. Up to then the casing rocks between '+Math.min(...roll).toFixed(1)+'° and '+Math.max(...roll).toFixed(1)+'° relative to the low side of the rim. It starts making full turns near vertical.';
+  }
+  el('audit').textContent='Maximum sampled errors in vertical angular momentum and energy including heat were '+s.errH.toExponential(1)+' kg·m²/s and '+s.errE.toExponential(1)+' J.';
+  seek(s.minTilt<params.tilt-1?s.at_s:0,s.minTilt<params.tilt-1);
+}
+function draw(){
+  if(!run)return;
+  const c=el('chart'),w=c.clientWidth,h=c.clientHeight,k=window.devicePixelRatio||1;
+  if(w<50)return;
+  c.width=w*k;c.height=h*k;
+  const ctx=c.getContext('2d');ctx.scale(k,k);
+  const span=Math.max(run.summary.maxTilt,dry.summary.maxTilt,bare.summary.maxTilt)>90?180:90;
+  const X=t=>36+(w-52)*t/80, Y=d=>18+(h-53)*d/span;
+  ctx.font='12px system-ui';ctx.textBaseline='middle';
+  for(let i=0;i<=6;i++){
+    const d=span*i/6;ctx.strokeStyle='#e3eaec';ctx.beginPath();ctx.moveTo(X(0),Y(d));ctx.lineTo(X(80),Y(d));ctx.stroke();
+    ctx.fillStyle='#455f6b';ctx.textAlign='right';ctx.fillText(d+'°',X(0)-7,Y(d));
+  }
+  ctx.textAlign='center';
+  for(let t=0;t<=80;t+=w<440?20:10)ctx.fillText(t+' s',X(t),h-13);
+  const line=(r,color,dash,width)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+    const data=r.series;
+    for(let i=0;i<data.length;i++){
+      const d=data[i];if(i&&data[i-1].time_s<r.summary.at_s && d.time_s>=r.summary.at_s)
+        ctx.lineTo(X(r.summary.at_s),Y(r.summary.minTilt));
+      ctx.lineTo(X(d.time_s),Y(d.tilt_deg));
+    }
+    ctx.stroke();
+  };
+  line(bare,'#6b6e93',[2,4],3);line(dry,'#b86815',[6,5],1.6);line(run,'#09776c',[],1.45);
+  ctx.strokeStyle='#405862';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(clock),Y(0));ctx.lineTo(X(clock),Y(span));ctx.stroke();
+  const d=peak?run.top:run.series[Math.round(clock*100)];
+  ctx.beginPath();ctx.arc(X(clock),Y(d.tilt_deg),4.5,0,2*Math.PI);ctx.fillStyle='#025a51';ctx.fill();
+}
+function seek(s,atPeak=false){
+  clock=Math.max(0,Math.min(80,s));peak=atPeak;
+  const d=atPeak?run.top:run.series[Math.round(clock*100)],start=run.series[0],angle=d.tilt_deg*rad;
+  el('time').value=clock;el('clock').value=clock.toFixed(2)+' s';
+  el('angleNow').textContent=d.tilt_deg.toFixed(atPeak?3:2)+'°';
+  el('wheel').textContent=Math.round(d.rotor_rpm).toLocaleString('en-US')+' rpm';
+  el('frame').textContent=Math.round(d.frame_rpm).toLocaleString('en-US')+' rpm';
+  el('height').textContent=(d.cm_mm-start.cm_mm).toFixed(2)+' mm';
+  el('lift').textContent=(1000*(d.potential_J-start.potential_J)).toFixed(2)+' mJ';
+  const x=-d.up_x/Math.max(1e-10,Math.hypot(d.up_x,d.up_y)),r=conf.offset*x*2000;
+  el('shaft').setAttribute('transform','rotate('+d.tilt_deg+')');
+  el('hoop').setAttribute('rx',Math.max(0.7,62.5*Math.abs(x)));
+  el('hoop').style.visibility=conf.cage?'visible':'hidden';
+  el('massA').style.display=conf.extra?'':'none';el('massA').setAttribute('cx',r);
+  el('massB').style.display=conf.split?'':'none';el('massB').setAttribute('cx',-r);
+  el('com').setAttribute('transform','translate('+(conf.split?0:r*conf.extra/run.model.mass)+' -90)');
+  el('startLine').setAttribute('d','M-75 '+(-2*start.cm_mm)+'H150');
+  el('arc').setAttribute('d','M0 -37 A37 37 0 0 1 '+(37*Math.sin(angle))+' '+(-37*Math.cos(angle)));
+  draw();
+}
+function pause(){playing=false;cancelAnimationFrame(handle);el('play').textContent='Play ×5'}
+function animate(now){if(!playing)return;seek(clock+Math.min(now-then,100)/200);then=now;
+  if(clock>=80)pause();else handle=requestAnimationFrame(animate);}
+el('play').onclick=()=>{if(playing)return pause();if(peak||clock>=80)seek(0);playing=true;
+  el('play').textContent='Pause';then=performance.now();handle=requestAnimationFrame(animate)};
+el('time').oninput=e=>{pause();seek(+e.target.value)};
+el('chart').onclick=e=>{pause();seek((e.offsetX-36)*80/(e.currentTarget.clientWidth-52))};
+el('best').onclick=()=>{pause();seek(run.summary.at_s,true)};
+el('late').onclick=()=>{pause();seek(58)};
+el('csv').onclick=()=>{const cols=Object.keys(run.series[0]), rows=run.series.slice();
+if(!rows.some(d=>Math.abs(d.time_s-run.top.time_s)<1e-9))rows.push(run.top);
+rows.sort((a,b)=>a.time_s-b.time_s);
+const data=[cols.join(','),...rows.map(r=>cols.map(c=>r[c]).join(','))].join('\n');
+const url=URL.createObjectURL(new Blob([data],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='gyro-'+el('load').value+'-'+conf.spin+'rpm.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+for(const id of ['spin','angle','drag','load'])el(id).onchange=recompute;
+el('reset').onclick=()=>{for(const [id,v] of Object.entries({spin:10000,angle:70,drag:1,load:'rim'}))el(id).value=v;recompute()};
+window.addEventListener('resize',draw);recompute();
+</script></body></html>
