@@ -117,12 +117,12 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}
 <input id="eqTime" type="range" min="0" max="80" step="0.0001" value="0" aria-label="Inspect equations at time in seconds">
 <output id="eqClock" for="eqTime"></output>
 </div>
-<p class="defs">All vectors use axes fixed to the casing. Axis 3 follows the shaft, axis 1 points down the slope of the rotor at release, and <b>k</b> is the upward vertical in those axes. Bold symbols are vectors. A dot means a time derivative.</p>
+<p class="defs">All vectors use axes fixed to the casing. Axis 3 follows the shaft, axis 1 points down the slope of the rotor at release, and <b>k</b> is the upward vertical in those axes. Bold symbols are vectors. The notation d/d<var>t</var> means rate of change with time.</p>
 <div class="eqgrid">
 <div>
 <h3>1 &nbsp; Bearing drag</h3>
 <div class="math"><var>s</var> = <var>h</var>/<var>J</var> − <var>ω</var><sub>3</sub></div>
-<div class="math"><var>ḣ</var> = −<var>βs</var> &emsp; <var>Q̇</var> = <var>βs</var><sup>2</sup></div>
+<div class="math">d<var>h</var>/d<var>t</var> = −<var>βs</var> &emsp; d<var>Q</var>/d<var>t</var> = <var>βs</var><sup>2</sup></div>
 <p>The rotor’s axial angular momentum is <var>h</var> and its axial inertia is <var>J</var>. Its speed relative to the frame is <var>s</var>. The bearing drag coefficient <var>β</var> sets the opposing torques on rotor and frame and the rate of heat production.</p>
 <span class="reading" id="eqBearing"></span>
 </div>
@@ -136,14 +136,14 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}
 <div>
 <h3>3 &nbsp; Frame motion</h3>
 <div class="math"><b>ω</b> = 𝒟<sup>−1</sup> (<b>H</b> − <var>h</var> <b>e</b><sub>3</sub>)</div>
-<div class="math"><b>Ḣ</b> = <b>τ</b><sub>g</sub> + <b>H</b> × <b>ω</b></div>
+<div class="math">d<b>H</b>/d<var>t</var> = <b>τ</b><sub>g</sub> + <b>H</b> × <b>ω</b></div>
 <p><b>H</b> is the total angular momentum about the pivot, <b>e</b><sub>3</sub> is the shaft unit vector, and <b>ω</b> is the casing angular velocity. The cross product with <b>ω</b> accounts for rotating coordinates. Internal torques cancel in the total.</p>
 <span class="reading" id="eqH"></span>
 </div>
 <div>
 <h3>4 &nbsp; Tilt and height</h3>
-<div class="math"><b>k̇</b> = <b>k</b> × <b>ω</b> &emsp; cos <var>θ</var> = <var>k</var><sub>3</sub></div>
-<div class="math"><var>k̇</var><sub>3</sub> = <var>k</var><sub>1</sub><var>ω</var><sub>2</sub> − <var>k</var><sub>2</sub><var>ω</var><sub>1</sub></div>
+<div class="math">d<b>k</b>/d<var>t</var> = <b>k</b> × <b>ω</b> &emsp; cos <var>θ</var> = <var>k</var><sub>3</sub></div>
+<div class="math">d<var>k</var><sub>3</sub>/d<var>t</var> = <var>k</var><sub>1</sub><var>ω</var><sub>2</sub> − <var>k</var><sub>2</sub><var>ω</var><sub>1</sub></div>
 <div class="math"><var>z</var><sub>cm</sub> = (<b>K</b> · <b>k</b>) / (<var>Mg</var>)</div>
 <p>As <var>k</var><sub>3</sub> increases, the axle approaches vertical. The chart plots the angle <var>θ</var>. Height uses the whole assembly, so its maximum can occur at a slightly different time.</p>
 <span class="reading" id="eqTilt"></span>
@@ -183,7 +183,7 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}
 <div class="math"><var>C</var> = ¾ <var>F</var> + <var>md</var>² &emsp; <var>F</var> = <var>m</var><sub>frame</sub> <var>R</var>²</div>
 <p class="defs" id="eqHoops"></p>
 <h3>How the off-center mass enters the motion</h3>
-<div class="math"><var>Ḣ</var><sub>3</sub> = −<var>K</var><sub>x</sub> <var>k</var><sub>2</sub> + (<var>A</var> − <var>B</var>) <var>ω</var><sub>1</sub><var>ω</var><sub>2</sub> + <var>D</var> <var>ω</var><sub>2</sub><var>ω</var><sub>3</sub></div>
+<div class="math">d<var>H</var><sub>3</sub>/d<var>t</var> = −<var>K</var><sub>x</sub> <var>k</var><sub>2</sub> + (<var>A</var> − <var>B</var>) <var>ω</var><sub>1</sub><var>ω</var><sub>2</sub> + <var>D</var> <var>ω</var><sub>2</sub><var>ω</var><sub>3</sub></div>
 <p>This is the shaft component of equation 3. The first term is the gravitational torque about the shaft. The other terms arise because the shaft direction itself changes. With a centered, axisymmetric frame, all three terms vanish. In the first setup, moving the weight to one side changes both <var>K</var><sub>x</sub> and the inertia matrix.</p>
 </details>
 <p class="sub">Values are rounded for display. The <a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/fixed-pivot.js">solver</a> integrates <b>k</b>, <b>H</b>, <var>h</var> and <var>Q</var> using fourth-order Runge–Kutta. It computes the angle with atan2(√(k₁² + k₂²), k₃) for accuracy near vertical.</p>
