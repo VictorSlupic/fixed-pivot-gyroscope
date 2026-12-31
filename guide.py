@@ -22,7 +22,7 @@ pdf = canvas.Canvas(str(root / 'why.pdf'), pagesize=A4, invariant=True)
 pdf.setTitle(main.findtext('h1'))
 pdf.setAuthor('Fixed-pivot gyroscope')
 pdf.setSubject('Derivation of the change in axle height from bearing work')
-ink = '#11111a'
+ink = '#332b2a'
 left = 40
 width = W-2*left
 size, leading = 11.0, 13.0
@@ -160,7 +160,7 @@ y = 25
 for elem in main:
     if elem.tag=='h1':
         title = elem.text.upper()
-        pdf.setFillColor(HexColor('#efefff'))
+        pdf.setFillColor(HexColor('#e5dbda'))
         pdf.rect(left,H-y-29,width,29,fill=1,stroke=0)
         text((W-pdfmetrics.stringWidth(title,'Bold',17))/2,y+20,title,'Bold',17)
         y += 33

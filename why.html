@@ -4,15 +4,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rise of a gyroscope on a fixed pivot | Theory</title>
 <meta name="description" content="A worked derivation of the rise of a gyroscope with a mass on its frame. From torque and bearing heat to the change in height.">
+<meta name="theme-color" content="#e5dbda">
 <style>
+/* Colors from victorslupic.me */
+:root{--paper:#fbf8f8;--ink:#332b2a;--muted:#58504f;--nav:#e5dbda;--wash:#f2eae9;--red:#671a10}
+::selection{background:var(--red);color:var(--paper)}
+a{color:var(--muted);text-underline-offset:4px}
+a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 *{box-sizing:border-box}
-body{margin:0;color:#141420;background:#f3f4f7;font:20px/1.49 "Times New Roman",Times,serif}
-main{max-width:916px;background:white;margin:20px auto;padding:24px clamp(22px,6.8vw,82px) 30px;border:1px solid #dfe1e8}
+body{margin:0;color:var(--ink);background:var(--paper);font:20px/1.49 "Times New Roman",Times,serif}
+main{max-width:916px;margin:0 auto;padding:0 clamp(22px,6.8vw,82px) 30px}
 nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 14px/1.5 system-ui,sans-serif}
-a{color:#284f79;text-underline-offset:3px}
+nav,h1{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
+nav{--band:var(--nav);padding:18px 0}
 nav span{display:flex;gap:22px}
-h1{font-size:clamp(23px,3vw,30px);text-align:center;text-transform:uppercase;line-height:1.2;background:#efefff;margin:26px 0 30px;padding:12px 10px;text-wrap:balance}
-h2{font-size:1.09em;margin:1.05em 0 .25em}
+h1{font-size:clamp(23px,3vw,30px);text-align:center;text-transform:uppercase;line-height:1.2;--band:var(--red);color:var(--paper);margin:0 0 30px;padding:24px 10px;text-wrap:balance}
+h2{color:var(--red);font-size:1.09em;margin:1.05em 0 .25em}
 p{margin:.28em 0;text-indent:2em;text-align:justify;hyphens:manual}
 sub,sup{line-height:0;font-size:70%}
 figure{margin:18px auto 16px}
@@ -26,12 +34,12 @@ mover>mo{font-weight:bold}math{font-family:"Cambria Math","STIX Two Math","Latin
 #eq2 .seq,#eq3 .seq,#eq6 .seq,#eq9 .seq{column-gap:.22em}.seq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.32em 1.15em}
 p a{color:inherit;text-decoration:none}
 p a:hover{text-decoration:underline}
-.eq:target{background:#f1f1ff}
-footer{border-top:1px solid #d7dbe3;padding-top:16px;margin-top:30px}
-@media(max-width:740px){main{margin:0;border:0;padding:16px clamp(14px,4.4vw,25px) 22px}body{font-size:18px}nav,footer{font-size:13px}nav span{gap:12px}h1{margin:21px 0}p{text-align:left;text-indent:1.25em}.views{gap:0}svg{width:50%}.eq{grid-template-columns:minmax(0,1fr) 1.65em}.eq>div{grid-column:1}math{font-size:clamp(15px,4.75vw,20px)}.seq{gap:.42em .92em}}
+.eq:target{background:var(--wash)}
+footer{border-top:1px solid var(--nav);padding-top:16px;margin-top:30px}
+@media(max-width:740px){main{margin:0;border:0;padding:0 clamp(14px,4.4vw,25px) 22px}body{font-size:18px}nav,footer{font-size:13px}nav span{gap:12px}h1{margin:0 0 21px;padding:18px 0}nav{padding:14px 0}p{text-align:left;text-indent:1.25em}.views{gap:0}svg{width:50%}.eq{grid-template-columns:minmax(0,1fr) 1.65em}.eq>div{grid-column:1}math{font-size:clamp(15px,4.75vw,20px)}.seq{gap:.42em .92em}}
 @media(max-width:540px){.views{flex-direction:column;gap:8px}svg{width:min(90%,290px)}figcaption{font-size:.92em}}
 @page{size:A4;margin:13mm 16mm}
-@media print{body{font-size:11pt;line-height:1.2;background:white;color:black}main{max-width:none;padding:0;border:0;margin:0}nav,footer{display:none}h1{font-size:16pt;margin:0 0 12pt;padding:5pt;print-color-adjust:exact}h2{margin:7pt 0 3pt}p{margin:2pt 0;text-align:justify}figure{margin:5pt 0}.views{flex-direction:row}svg{width:31%}.eq{margin:4pt 0;grid-template-columns:2em 1fr 2em}.eq>div{grid-column:2;gap:2pt}math{font-size:12pt}.eq:target{background:none}}
+@media print{body{font-size:11pt;line-height:1.2;background:white;color:black}main{max-width:none;padding:0;border:0;margin:0}nav,footer{display:none}h1{background:var(--nav);box-shadow:none;clip-path:none;color:var(--ink);font-size:16pt;margin:0 0 12pt;padding:5pt;print-color-adjust:exact}h2{margin:7pt 0 3pt}p{margin:2pt 0;text-align:justify}figure{margin:5pt 0}.views{flex-direction:row}svg{width:31%}.eq{margin:4pt 0;grid-template-columns:2em 1fr 2em}.eq>div{grid-column:2;gap:2pt}math{font-size:12pt}.eq:target{background:none}}
 </style></head>
 <body><main>
 <nav><a href="./">← Simulator</a><span><a href="./#equations">Equations of motion</a><a href="why.pdf">One-page PDF ↓</a></span></nav>
@@ -43,60 +51,60 @@ footer{border-top:1px solid #d7dbe3;padding-top:16px;margin-top:30px}
 <figure>
 <div class="views">
 <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side view. The axle OC of length L makes angle θ with the vertical. C has height z above O. The projection of the rim mass is below C by a distance minus u.">
-<line x1="52" y1="150" x2="52" y2="14" stroke="#151521" stroke-width="1.4"/>
-<polygon points="52,9 48,20 56,20" fill="#151521"/>
-<line x1="22" y1="65" x2="264" y2="65" stroke="#646474" stroke-dasharray="4 4"/>
-<line x1="22" y1="150" x2="54" y2="150" stroke="#646474"/>
-<line x1="29" y1="67" x2="29" y2="148" stroke="#151521"/>
-<polygon points="29,65 26,74 32,74" fill="#151521"/>
-<polygon points="29,150 26,141 32,141" fill="#151521"/>
-<text x="14" y="112" fill="#151521">z</text>
-<polygon points="39,168 52,150 65,168" fill="#e1e3e7" stroke="#151521" stroke-width="1.3"/>
-<line x1="33" y1="168" x2="71" y2="168" stroke="#151521" stroke-width="2"/>
-<line x1="52" y1="150" x2="240" y2="41.4" stroke="#121620" stroke-width="3.1"/>
-<circle cx="52" cy="150" r="3.7" fill="#11111b"/>
-<polyline points="52,115 58,115.5 64,117.1 69.5,119.7 74.5,123.2 78.8,127.5 82.3,132.5" stroke="#151521" stroke-width="1.3" fill="none"/>
-<text x="68" y="110" fill="#151521">θ</text>
-<text x="67" y="161" fill="#151521">O</text>
-<text x="121" y="101" fill="#151521">L</text>
-<polygon points="161,11 169,6.5 234,119 226,123.5" fill="#d2d7e5" stroke="#121620" stroke-width="1.6"/>
-<circle cx="199.2" cy="65" r="4.4" fill="#ffffff" stroke="#151521" stroke-width="1.7"/>
-<text x="181" y="91" fill="#151521">C</text>
-<polyline points="199.2,65 232,65 231.7,70.7 230,76.2 227.6,81.4 224.3,86.1 220.3,90.1 215.6,93.4" stroke="#151521" stroke-width="1.1" fill="none"/>
-<text x="232" y="93" fill="#151521">θ</text>
-<line x1="222.2" y1="104.8" x2="263" y2="104.8" stroke="#646474" stroke-dasharray="3 3"/>
-<circle cx="222.2" cy="104.8" r="5.2" fill="#203572"/>
-<line x1="256" y1="68" x2="256" y2="102" stroke="#151521"/>
-<polygon points="256,65 253,73 259,73" fill="#151521"/>
-<polygon points="256,105 253,97 259,97" fill="#151521"/>
-<text x="260" y="90" fill="#151521">−u</text>
-<text x="238" y="123" fill="#203572">m</text>
-<text x="133" y="171" fill="#151521">(a)</text>
+<line x1="52" y1="150" x2="52" y2="14" stroke="#332b2a" stroke-width="1.4"/>
+<polygon points="52,9 48,20 56,20" fill="#332b2a"/>
+<line x1="22" y1="65" x2="264" y2="65" stroke="#756965" stroke-dasharray="4 4"/>
+<line x1="22" y1="150" x2="54" y2="150" stroke="#756965"/>
+<line x1="29" y1="67" x2="29" y2="148" stroke="#332b2a"/>
+<polygon points="29,65 26,74 32,74" fill="#332b2a"/>
+<polygon points="29,150 26,141 32,141" fill="#332b2a"/>
+<text x="14" y="112" fill="#332b2a">z</text>
+<polygon points="39,168 52,150 65,168" fill="#e5dbda" stroke="#332b2a" stroke-width="1.3"/>
+<line x1="33" y1="168" x2="71" y2="168" stroke="#332b2a" stroke-width="2"/>
+<line x1="52" y1="150" x2="240" y2="41.4" stroke="#332b2a" stroke-width="3.1"/>
+<circle cx="52" cy="150" r="3.7" fill="#332b2a"/>
+<polyline points="52,115 58,115.5 64,117.1 69.5,119.7 74.5,123.2 78.8,127.5 82.3,132.5" stroke="#332b2a" stroke-width="1.3" fill="none"/>
+<text x="68" y="110" fill="#332b2a">θ</text>
+<text x="67" y="161" fill="#332b2a">O</text>
+<text x="121" y="101" fill="#332b2a">L</text>
+<polygon points="161,11 169,6.5 234,119 226,123.5" fill="#e5dbda" stroke="#332b2a" stroke-width="1.6"/>
+<circle cx="199.2" cy="65" r="4.4" fill="#ffffff" stroke="#332b2a" stroke-width="1.7"/>
+<text x="181" y="91" fill="#332b2a">C</text>
+<polyline points="199.2,65 232,65 231.7,70.7 230,76.2 227.6,81.4 224.3,86.1 220.3,90.1 215.6,93.4" stroke="#332b2a" stroke-width="1.1" fill="none"/>
+<text x="232" y="93" fill="#332b2a">θ</text>
+<line x1="222.2" y1="104.8" x2="263" y2="104.8" stroke="#756965" stroke-dasharray="3 3"/>
+<circle cx="222.2" cy="104.8" r="5.2" fill="#671a10"/>
+<line x1="256" y1="68" x2="256" y2="102" stroke="#332b2a"/>
+<polygon points="256,65 253,73 259,73" fill="#332b2a"/>
+<polygon points="256,105 253,97 259,97" fill="#332b2a"/>
+<text x="260" y="90" fill="#332b2a">−u</text>
+<text x="238" y="123" fill="#671a10">m</text>
+<text x="133" y="171" fill="#332b2a">(a)</text>
 </svg>
 <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End view looking toward O. The mass m has turned through ψ from the bottom. Its sideways offset x is the moment arm of the downward force component F.">
-<circle cx="138" cy="79" r="65" fill="none" stroke="#171725" stroke-width="2"/>
-<circle cx="138" cy="79" r="54" fill="#f3f4f9" stroke="#858596" stroke-width="1"/>
-<line x1="138" y1="79" x2="138" y2="148" stroke="#565668" stroke-dasharray="4 4"/>
-<line x1="138" y1="79" x2="184" y2="125" stroke="#151521" stroke-width="1.7"/>
-<circle cx="138" cy="79" r="4.4" fill="#ffffff" stroke="#151521" stroke-width="1.8"/>
-<text x="119" y="74" fill="#151521">C</text>
-<text x="169" y="99" fill="#151521">d</text>
-<polyline points="138,102 142.5,101.6 146.8,100.3 150.8,98.1 154.3,95.3" stroke="#151521" fill="none" stroke-width="1.2"/>
-<text x="143" y="114" fill="#151521">ψ</text>
-<line x1="138" y1="125" x2="184" y2="125" stroke="#151521"/>
-<polygon points="138,125 146,122 146,128" fill="#151521"/>
-<polygon points="184,125 176,122 176,128" fill="#151521"/>
-<text x="158" y="121" fill="#151521">x</text>
-<circle cx="138" cy="144" r="4" fill="#ffffff" stroke="#151521" stroke-width="1.2"/>
-<circle cx="184" cy="125" r="5.4" fill="#203572"/>
-<text x="196" y="130" fill="#203572">m</text>
-<line x1="184" y1="125" x2="184" y2="160" stroke="#203572" stroke-width="1.8"/>
-<polygon points="184,165 180,154 188,154" fill="#203572"/>
-<text x="192" y="159" fill="#203572">F</text>
-<polyline points="222,80 221,68 219,56.9 215,45 210.7,37 204.7,28" stroke="#203572" stroke-width="1.8" fill="none"/>
-<polygon points="199,21 210,27 203,33" fill="#203572"/>
-<text x="231" y="58" fill="#203572">τ</text>
-<text x="129" y="171" fill="#151521">(b)</text>
+<circle cx="138" cy="79" r="65" fill="none" stroke="#332b2a" stroke-width="2"/>
+<circle cx="138" cy="79" r="54" fill="#f2eae9" stroke="#8b7b76" stroke-width="1"/>
+<line x1="138" y1="79" x2="138" y2="148" stroke="#58504f" stroke-dasharray="4 4"/>
+<line x1="138" y1="79" x2="184" y2="125" stroke="#332b2a" stroke-width="1.7"/>
+<circle cx="138" cy="79" r="4.4" fill="#ffffff" stroke="#332b2a" stroke-width="1.8"/>
+<text x="119" y="74" fill="#332b2a">C</text>
+<text x="169" y="99" fill="#332b2a">d</text>
+<polyline points="138,102 142.5,101.6 146.8,100.3 150.8,98.1 154.3,95.3" stroke="#332b2a" fill="none" stroke-width="1.2"/>
+<text x="143" y="114" fill="#332b2a">ψ</text>
+<line x1="138" y1="125" x2="184" y2="125" stroke="#332b2a"/>
+<polygon points="138,125 146,122 146,128" fill="#332b2a"/>
+<polygon points="184,125 176,122 176,128" fill="#332b2a"/>
+<text x="158" y="121" fill="#332b2a">x</text>
+<circle cx="138" cy="144" r="4" fill="#ffffff" stroke="#332b2a" stroke-width="1.2"/>
+<circle cx="184" cy="125" r="5.4" fill="#671a10"/>
+<text x="196" y="130" fill="#671a10">m</text>
+<line x1="184" y1="125" x2="184" y2="160" stroke="#671a10" stroke-width="1.8"/>
+<polygon points="184,165 180,154 188,154" fill="#671a10"/>
+<text x="192" y="159" fill="#671a10">F</text>
+<polyline points="222,80 221,68 219,56.9 215,45 210.7,37 204.7,28" stroke="#671a10" stroke-width="1.8" fill="none"/>
+<polygon points="199,21 210,27 203,33" fill="#671a10"/>
+<text x="231" y="58" fill="#671a10">τ</text>
+<text x="129" y="171" fill="#332b2a">(b)</text>
 </svg>
 </div>
 <figcaption><b><i>Fig. 1.</i></b> (a) Vertical plane through the axle. (b) View along the axle toward the pivot.</figcaption>
