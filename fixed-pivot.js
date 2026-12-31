@@ -16,7 +16,8 @@ function model(opts={}) {
   const F=frameMass*R*R, D0=transverse+mass*L*L;
   // D = inertia at the pivot, excluding only the axial inertia of the rotor.
   // A point mass in the xz plane contributes both diagonal and xz terms.
-  const A=D0+(cage?0.5:0.625)*F, B=D0+(cage?0.75:0.625)*F+extra*offset**2;
+  const alpha=cage?0.5:0.625, gamma=cage?0.75:0.625;
+  const A=D0+alpha*F, B=D0+gamma*F+extra*offset**2;
   const eccentric=split?0:extra*offset; // split evenly between +x and -x
   const C=0.75*F+extra*offset**2, D=-eccentric*L;
   const determinant=A*C-D*D;
@@ -53,7 +54,8 @@ function model(opts={}) {
       vertical_H:a*x+b*v+c*z, axial_H:z, rotor_H:h, potential_J:U, mechanical_J:E,
       heat_J:heat,unit_norm:norm,up_x:a,up_y:b,up_z:c};
   }
-  return {rhs,observe,init,A,B,C,D,J,Kx,Kz,xx,yy,zz,xz,mass,beta,g};
+  return {rhs,observe,init,A,B,C,D,J,Kx,Kz,xx,yy,zz,xz,mass,beta,g,
+    alpha,gamma,frameMass,rotorMass,transverse,extra,offset,eccentric,L,R};
 }
 
 function integrate(opts={}) {

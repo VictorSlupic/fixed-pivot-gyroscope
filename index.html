@@ -28,15 +28,36 @@ canvas{display:block;width:100%;height:258px;touch-action:pan-y;cursor:crosshair
 .now{font-size:22px;font-weight:700;letter-spacing:-.03em}.row{justify-content:flex-start}.playback{border-top:1px solid #dce5e8;margin-top:18px;padding-top:14px}input[type=range]{accent-color:#057368;flex:1;min-width:100px;cursor:pointer}output{min-width:68px}#speed{width:auto;margin:0}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{background:#f5f7f8;border-radius:8px;padding:10px 12px}.stat strong{font-size:20px;display:block;letter-spacing:-.03em}#outcome{font-size:16px;font-weight:600;color:#075f57;margin:14px 0 0}
 summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}code{overflow-wrap:anywhere}#audit{color:#506772;font-size:13px}
+#equations{scroll-margin-top:12px;padding:clamp(14px,3vw,30px)}
+#equations h2{font-size:clamp(22px,3vw,27px);letter-spacing:-.03em}
+#equations h3{font-size:16px;margin:0 0 7px}
+#equations p{max-width:82ch}
+#equations summary{padding:10px 0}
+.eqHead{justify-content:space-between}
+.eqCase{font-weight:600;color:#056b60}
+.scrub{background:#edf5f4;border-radius:10px;padding:10px 12px;margin:14px 0}
+.scrub output{font-weight:650;min-width:88px;text-align:right}
+.eqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin:20px 0 0}
+.eqgrid>div,#equations details{border-top:1px solid #d5dfe4;padding-top:14px}
+.eqgrid p{font-size:14px;color:#405966;margin:5px 0 12px}
+.math{font:20px/1.6 'Cambria Math',Cambria,'Times New Roman',serif;color:#152e43}
+.math b,.vec{font-style:italic;font-weight:bold}
+.math sub,.math sup{font-size:70%;line-height:0}
+.reading{display:block;color:#03665f;font-weight:600;font-size:14px;padding:4px 0 8px;overflow-wrap:anywhere}
+.matrixline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
+.matrix{display:inline-grid;grid-template-columns:repeat(3,auto);gap:3px 14px;padding:4px 10px;border-inline:2px solid #567381;border-radius:10px;text-align:center;line-height:1.35}
+#values{color:#03665f;font-size:15px}
+#equations .defs{font-size:14px;margin-bottom:12px;color:#405966}
+@media(max-width:780px){.eqgrid{grid-template-columns:minmax(0,1fr);gap:14px}.scrub input{flex:1 0 100%;order:-1;width:100%}.scrub output{margin-left:auto}.math{font-size:18px}.matrix{gap:4px 9px}.scrub{padding:10px 5px}.scrub button{padding:6px 8px}.scrub output{min-width:0;font-size:13px}}
 @media(max-width:720px){.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.view{grid-template-columns:minmax(0,1fr)}main{padding:18px 10px}.panel{padding:12px}.diagram svg{max-height:185px}canvas{height:217px}.playback input{flex:1 0 100%;order:-1;width:100%}.row{gap:7px}.stat strong{font-size:17px}button{font-size:13px}#play{width:auto}.controls{gap:10px}select{font-size:13px}header{gap:0}}
 </style></head>
 <body><main>
 <header><div><div class="kicker">Rigid body mechanics &nbsp; / &nbsp; numerical experiment</div>
 <h1>Can a gyroscope rise on a fixed pivot?</h1>
 <p>Gravity, a spinning wheel and a freely turning frame. The support supplies no torque.</p></div>
-<div class="row"><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope">Equations &amp; code</a><button id="reset">Reset inputs</button></div></header>
+<div class="row"><a href="#equations">Equations</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope">Source code</a><button id="reset">Reset inputs</button></div></header>
 <noscript>Enable JavaScript to run the simulation, or <a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/Gyroscope.png">view the comparison plot</a>.</noscript>
-<section class="panel">
+<section class="panel" id="simulation">
 <div class="controls">
 <label>Frame and load<select id="load">
 <option value="rim">7.24 g on one side</option>
@@ -87,6 +108,86 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}
 <div id="audit"></div>
 </section>
 <div class="row"><button id="csv">Save data (.csv)</button><a href="https://raw.githubusercontent.com/VictorSlupic/fixed-pivot-gyroscope/main/Gyroscope.png">Comparison plot</a><span class="sub">Numerical model with illustrative inputs · no measured trajectory</span></div>
+<section class="panel" id="equations" aria-labelledby="eqTitle">
+<div class="row eqHead"><h2 id="eqTitle">Equations of motion</h2><a href="#simulation">Back to controls ↑</a></div>
+<p id="eqCase" class="eqCase"></p>
+<p id="eqWhy"></p>
+<div class="row scrub">
+<button id="eqStart">Release</button><button id="eqLate">58 s</button><button id="eqBest">Closest tilt</button>
+<input id="eqTime" type="range" min="0" max="80" step="0.0001" value="0" aria-label="Inspect equations at time in seconds">
+<output id="eqClock" for="eqTime"></output>
+</div>
+<p class="defs">All vectors use axes fixed to the casing. Axis 3 follows the shaft, axis 1 points down the slope of the rotor at release, and <b>k</b> is the upward vertical in those axes. Bold symbols are vectors. A dot means a time derivative.</p>
+<div class="eqgrid">
+<div>
+<h3>1 &nbsp; Bearing drag</h3>
+<div class="math"><var>s</var> = <var>h</var>/<var>J</var> − <var>ω</var><sub>3</sub></div>
+<div class="math"><var>ḣ</var> = −<var>βs</var> &emsp; <var>Q̇</var> = <var>βs</var><sup>2</sup></div>
+<p>The rotor’s axial angular momentum is <var>h</var> and its axial inertia is <var>J</var>. Its speed relative to the frame is <var>s</var>. The bearing drag coefficient <var>β</var> sets the opposing torques on rotor and frame and the rate of heat production.</p>
+<span class="reading" id="eqBearing"></span>
+</div>
+<div>
+<h3>2 &nbsp; Gravity about the pivot</h3>
+<div class="math"><b>K</b> = <var>Mg</var> <b>r</b><sub>cm</sub> &emsp; <b>τ</b><sub>g</sub> = −<b>K</b> × <b>k</b></div>
+<div class="math"><var>τ</var><sub>g,3</sub> = −<var>K</var><sub>x</sub> <var>k</var><sub>2</sub></div>
+<p><var>M</var> is total mass and <b>r</b><sub>cm</sub> runs from the pivot to the center of mass. Gravity supplies the only external torque about the pivot. Its component about the shaft depends on the casing orientation.</p>
+<span class="reading" id="eqGravity"></span>
+</div>
+<div>
+<h3>3 &nbsp; Frame motion</h3>
+<div class="math"><b>ω</b> = 𝒟<sup>−1</sup> (<b>H</b> − <var>h</var> <b>e</b><sub>3</sub>)</div>
+<div class="math"><b>Ḣ</b> = <b>τ</b><sub>g</sub> + <b>H</b> × <b>ω</b></div>
+<p><b>H</b> is the total angular momentum about the pivot, <b>e</b><sub>3</sub> is the shaft unit vector, and <b>ω</b> is the casing angular velocity. The cross product with <b>ω</b> accounts for rotating coordinates. Internal torques cancel in the total.</p>
+<span class="reading" id="eqH"></span>
+</div>
+<div>
+<h3>4 &nbsp; Tilt and height</h3>
+<div class="math"><b>k̇</b> = <b>k</b> × <b>ω</b> &emsp; cos <var>θ</var> = <var>k</var><sub>3</sub></div>
+<div class="math"><var>k̇</var><sub>3</sub> = <var>k</var><sub>1</sub><var>ω</var><sub>2</sub> − <var>k</var><sub>2</sub><var>ω</var><sub>1</sub></div>
+<div class="math"><var>z</var><sub>cm</sub> = (<b>K</b> · <b>k</b>) / (<var>Mg</var>)</div>
+<p>As <var>k</var><sub>3</sub> increases, the axle approaches vertical. The chart plots the angle <var>θ</var>. Height uses the whole assembly, so its maximum can occur at a slightly different time.</p>
+<span class="reading" id="eqTilt"></span>
+</div>
+</div>
+<div class="eqgrid">
+<div><h3>Energy balance</h3>
+<div class="math"><var>T</var> = ½ <b>ω</b><sup>T</sup> 𝒟 <b>ω</b> + <var>h</var><sup>2</sup> / (2<var>J</var>)</div>
+<div class="math"><var>U</var> = <b>K</b> · <b>k</b> &emsp; Δ<var>T</var> + Δ<var>U</var> + <var>Q</var> = 0</div>
+<p>Changes are measured from release. The decrease in kinetic energy pays for both lift and bearing heat.</p>
+<span class="reading" id="eqEnergy"></span>
+</div>
+<div><h3>Vertical angular momentum</h3>
+<div class="math"><b>H</b> · <b>k</b> = <b>H</b><sub>0</sub> · <b>k</b><sub>0</sub></div>
+<p>Gravity exerts zero torque about the vertical. This component stays constant as the rotor slows and the axis tilts. The solver checks it independently of the energy balance.</p>
+<span class="reading" id="eqVertical"></span>
+</div>
+</div>
+<details open><summary>Release conditions and inertia matrix</summary>
+<div class="math"><b>k</b><sub>0</sub> = (−sin <var>θ</var><sub>0</sub>, 0, cos <var>θ</var><sub>0</sub>)</div>
+<div class="math"><var>h</var><sub>0</sub> = <var>J</var> · 2π<var>n</var> / 60 &emsp; <b>H</b><sub>0</sub> = <var>h</var><sub>0</sub> <b>e</b><sub>3</sub></div>
+<p>The casing starts at rest with zero accumulated heat <var>Q</var>. The rotor starts at <var>n</var> revolutions per minute. The initial tilt is <var>θ</var><sub>0</sub>.</p>
+<span class="reading" id="eqInitial"></span>
+<p>𝒟 includes the inertia of the assembly about the pivot except for the rotor’s axial inertia <var>J</var>, which is tracked separately through <var>h</var>.</p>
+<div class="matrixline">
+<span class="math">𝒟 = </span>
+<span class="matrix math"><var>A</var><span>0</span><var>D</var><span>0</span><var>B</var><span>0</span><var>D</var><span>0</span><var>C</var></span>
+<span class="math">= 10<sup>−6</sup> kg·m² ×</span>
+<span id="values" class="matrix"><span id="eqA"></span><span>0</span><span id="eqD"></span><span>0</span><span id="eqB"></span><span>0</span><span id="eqD2"></span><span>0</span><span id="eqC"></span></span>
+</div>
+<div class="math"><b>K</b> = (<var>gμ</var>, 0, <var>MgL</var>) &emsp; <var>D</var> = −<var>μL</var></div>
+<span class="reading" id="eqK"></span>
+<p>For one mass <var>m</var> at radius <var>d</var>, the transverse first moment is <var>μ</var> = <var>md</var>. Opposite equal masses cancel in <var>μ</var> but still contribute <var>md</var>² to the inertia, with <var>m</var> their combined mass.</p>
+<p id="eqGeometry" class="defs"></p>
+<div class="math"><var>A</var> = <var>I</var><sub>⊥</sub> + <var>ML</var>² + <var>αF</var></div>
+<div class="math"><var>B</var> = <var>I</var><sub>⊥</sub> + <var>ML</var>² + <var>γF</var> + <var>md</var>²</div>
+<div class="math"><var>C</var> = ¾ <var>F</var> + <var>md</var>² &emsp; <var>F</var> = <var>m</var><sub>frame</sub> <var>R</var>²</div>
+<p class="defs" id="eqHoops"></p>
+<h3>How the off-center mass enters the motion</h3>
+<div class="math"><var>Ḣ</var><sub>3</sub> = −<var>K</var><sub>x</sub> <var>k</var><sub>2</sub> + (<var>A</var> − <var>B</var>) <var>ω</var><sub>1</sub><var>ω</var><sub>2</sub> + <var>D</var> <var>ω</var><sub>2</sub><var>ω</var><sub>3</sub></div>
+<p>This is the shaft component of equation 3. The first term is the gravitational torque about the shaft. The other terms arise because the shaft direction itself changes. With a centered, axisymmetric frame, all three terms vanish. In the first setup, moving the weight to one side changes both <var>K</var><sub>x</sub> and the inertia matrix.</p>
+</details>
+<p class="sub">Values are rounded for display. The <a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/fixed-pivot.js">solver</a> integrates <b>k</b>, <b>H</b>, <var>h</var> and <var>Q</var> using fourth-order Runge–Kutta. It computes the angle with atan2(√(k₁² + k₂²), k₃) for accuracy near vertical.</p>
+</section>
 <details class="panel"><summary>Mechanics, assumptions and sources</summary>
 <p>The pivot fixes a point without clamping the frame. The wheel starts spinning inside a stationary frame. Bearing torque is proportional to their relative spin. The rotor and housing feel opposite torques. There is no motor, air drag, pivot friction, prescribed precession or imposed tilt.</p>
 <p>A balanced, axisymmetric frame can spin up as the wheel slows. For that geometry the sum of gravitational and transverse kinetic energy is constant. A weight placed to one side lets gravity exert torque about the axle. It can oppose the frame's spin and couple rotor slowdown to a change in tilt. Gravity still supplies zero torque about the vertical. The rotor provides the energy.</p>
@@ -115,7 +216,8 @@ function model(opts={}) {
   const F=frameMass*R*R, D0=transverse+mass*L*L;
   // D = inertia at the pivot, excluding only the axial inertia of the rotor.
   // A point mass in the xz plane contributes both diagonal and xz terms.
-  const A=D0+(cage?0.5:0.625)*F, B=D0+(cage?0.75:0.625)*F+extra*offset**2;
+  const alpha=cage?0.5:0.625, gamma=cage?0.75:0.625;
+  const A=D0+alpha*F, B=D0+gamma*F+extra*offset**2;
   const eccentric=split?0:extra*offset; // split evenly between +x and -x
   const C=0.75*F+extra*offset**2, D=-eccentric*L;
   const determinant=A*C-D*D;
@@ -152,7 +254,8 @@ function model(opts={}) {
       vertical_H:a*x+b*v+c*z, axial_H:z, rotor_H:h, potential_J:U, mechanical_J:E,
       heat_J:heat,unit_norm:norm,up_x:a,up_y:b,up_z:c};
   }
-  return {rhs,observe,init,A,B,C,D,J,Kx,Kz,xx,yy,zz,xz,mass,beta,g};
+  return {rhs,observe,init,A,B,C,D,J,Kx,Kz,xx,yy,zz,xz,mass,beta,g,
+    alpha,gamma,frameMass,rotorMass,transverse,extra,offset,eccentric,L,R};
 }
 
 function integrate(opts={}) {
@@ -210,6 +313,42 @@ function integrate(opts={}) {
 const el=id=>document.getElementById(id);
 let run,dry,bare,clock=0,playing=false,then,handle,conf,peak=false;
 const cache=new Map();
+const show=(id,value)=>{el(id).textContent=value};
+const fmt=(x,n)=>Number(x.toFixed(n)).toFixed(n).replace('-','−');
+function describeSetup(name){
+  const m=run.model;
+  const names={rim:'7.24 g on one side',axial:'7.24 g centered on axle',split:'3.62 g on each side',
+    bare:'Two-hoop frame only',sym:'Axisymmetric frame only'};
+  show('eqCase',names[name]+' · '+conf.tilt+'° release · '+conf.spin.toLocaleString('en-US')+' rpm · β = '+fmt(m.beta*1e6,2)+' µN·m·s');
+  const note=name==='rim'
+    ? 'A weight on one side gives gravity a lever about the shaft. As the casing turns, gravity can oppose its spin. The changing orientation couples roll and tilt.'
+    : name==='sym'
+    ? 'With a symmetric frame and no initial frame motion, the axle cannot rise above its release height. Bearing drag can still transfer spin to the frame.'
+    : 'The center of mass lies on the shaft, so gravity exerts zero torque about it. The two hoops have different transverse inertias, which can still couple roll and tilt.';
+  show('eqWhy',note+(m.beta===0?' Bearing drag is off. The rotor keeps its axial spin and generates no bearing heat.':''));
+  show('eqInitial','k₀ = ('+Array.from(m.init.slice(0,3),v=>fmt(v,5)).join(', ')+')  ·  h₀ = '+fmt(m.init[6],8)+' kg·m²/s');
+  for(const key of ['A','B','C','D'])show('eq'+key,fmt(m[key]*1e6,5));
+  show('eqD2',fmt(m.D*1e6,5));
+  show('eqK','K = ('+fmt(m.Kx*1000,7)+', 0, '+fmt(m.Kz*1000,7)+') mN·m');
+  show('eqGeometry','M = '+fmt(m.mass*1000,2)+' g including '+fmt(m.extra*1000,2)+' g of added mass. '+
+    'Radius d = '+fmt(m.offset*1000,2)+' mm, pivot distance L = '+fmt(m.L*1000,0)+' mm and g = '+fmt(m.g,2)+' m/s².');
+  show('eqHoops','Frame mass = '+fmt(m.frameMass*1000,2)+' g, hoop radius R = '+fmt(m.R*1000,2)+' mm. '+
+    'The '+fmt(m.rotorMass*1000,1)+' g rotor has transverse inertia I⊥ = '+fmt(m.transverse*1e6,1)+
+    ' × 10⁻⁶ kg·m² and axial inertia J = '+fmt(m.J*1e6,0)+' × 10⁻⁶ kg·m². '+
+    'For this frame, α = '+m.alpha+' and γ = '+m.gamma+'.');
+}
+function describeState(d,start){
+  const m=run.model,slip=d.relative_rpm/rpm;
+  const du=d.potential_J-start.potential_J,dt=d.mechanical_J-start.mechanical_J-du;
+  el('eqTime').value=d.time_s;
+  el('eqClock').value=d.time_s.toFixed(4)+' s';
+  show('eqBearing','s = '+fmt(slip,3)+' rad/s · Torque on frame = '+fmt(1000*m.beta*slip,6)+' mN·m');
+  show('eqGravity','Gravity about shaft = '+fmt(-1000*m.Kx*d.up_y,6)+' mN·m');
+  show('eqH','H₃ = '+fmt(d.axial_H,7)+' kg·m²/s · h = '+fmt(d.rotor_H,7)+' kg·m²/s');
+  show('eqTilt','θ = '+fmt(d.tilt_deg,3)+'° · Height above pivot = '+fmt(d.cm_mm,3)+' mm');
+  show('eqEnergy','ΔT = '+fmt(dt,6)+' J · ΔU = '+fmt(du,6)+' J · Q = '+fmt(d.heat_J,6)+' J');
+  show('eqVertical','H · k = '+fmt(d.vertical_H,9)+' kg·m²/s');
+}
 function solve(p){
   const key=JSON.stringify(p);
   if(cache.has(key))return cache.get(key);
@@ -225,6 +364,7 @@ function recompute(){
         extra:['sym','bare'].includes(name)?0:0.00724,offset:['rim','split'].includes(name)?0.03125:0,split:name==='split'};
   conf=params;
   run=solve(params);dry=solve({...params,beta:0});bare=solve({...params,extra:0,offset:0,split:false});
+  describeSetup(name);
   let s=run.summary;
   el('rig').setAttribute('transform',s.maxTilt>102?'translate(115,132) scale(0.74)':'translate(103,173)');
   el('outcome').textContent='Closest tilt '+s.minTilt.toFixed(3)+'°'+(s.minTilt<params.tilt-0.01?' at '+s.at_s.toFixed(2)+' s':'')+
@@ -272,6 +412,7 @@ function draw(){
 function seek(s,atPeak=false){
   clock=Math.max(0,Math.min(80,s));peak=atPeak;
   const d=atPeak?run.top:run.series[Math.round(clock*100)],start=run.series[0],angle=d.tilt_deg*rad;
+  describeState(d,start);
   el('time').value=clock;el('clock').value=clock.toFixed(2)+' s';
   el('angleNow').textContent=d.tilt_deg.toFixed(atPeak?3:2)+'°';
   el('wheel').textContent=Math.round(d.rotor_rpm).toLocaleString('en-US')+' rpm';
@@ -298,6 +439,10 @@ el('time').oninput=e=>{pause();seek(+e.target.value)};
 el('chart').onclick=e=>{pause();seek((e.offsetX-36)*80/(e.currentTarget.clientWidth-52))};
 el('best').onclick=()=>{pause();seek(run.summary.at_s,true)};
 el('late').onclick=()=>{pause();seek(58)};
+el('eqStart').onclick=()=>{pause();seek(0)};
+el('eqLate').onclick=el('late').onclick;
+el('eqBest').onclick=el('best').onclick;
+el('eqTime').oninput=el('time').oninput;
 el('csv').onclick=()=>{const cols=Object.keys(run.series[0]), rows=run.series.slice();
 if(!rows.some(d=>Math.abs(d.time_s-run.top.time_s)<1e-9))rows.push(run.top);
 rows.sort((a,b)=>a.time_s-b.time_s);

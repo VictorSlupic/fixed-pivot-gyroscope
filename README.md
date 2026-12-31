@@ -1,10 +1,12 @@
 # Can a gyroscope rise on a fixed pivot?
 
-[Run the interactive simulation](https://victorslupic.github.io/fixed-pivot-gyroscope/) · [Inspect the solver](fixed-pivot.js) · [Compare the data](summary.csv)
+[Run the interactive simulation](https://victorslupic.github.io/fixed-pivot-gyroscope/) · [Explore the live equations](https://victorslupic.github.io/fixed-pivot-gyroscope/#equations) · [Inspect the solver](fixed-pivot.js) · [Compare the data](summary.csv)
 
 The model describes a spinning wheel inside a freely turning housing. The support fixes one point $O$ and supplies a force through it. That force does no work and exerts zero torque about $O$. Gravity is the only external torque in this model. The bearing transfers angular momentum between the wheel and the housing.
 
 ## Explore the simulation
+
+The [equations of motion](https://victorslupic.github.io/fixed-pivot-gyroscope/#equations) update with the controls and time slider. In the default case, select **58 s** to see how gravity opposes the bearing torque on the frame. The gravity component about the shaft is −0.283 mN·m and the bearing contributes +0.363 mN·m to the frame. Because the shaft moves, its angular momentum component also depends on the frame’s angular velocity and inertia.
 
 Open the [live site](https://victorslupic.github.io/fixed-pivot-gyroscope/) or [download the single HTML file](https://raw.githubusercontent.com/VictorSlupic/fixed-pivot-gyroscope/main/index.html) and open it in a browser. It works offline. Press **Play ×5** to replay the rise. Use **58 seconds** to inspect the casing during the rise and **Closest to vertical** to inspect the later motion. Move the weight to the axle or set bearing drag to zero for the two main controls.
 
