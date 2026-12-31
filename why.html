@@ -2,144 +2,147 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why can a gyroscope rise on a fixed pivot?</title>
-<meta name="description" content="A visual explanation of a spinning gyroscope with a weight on one side of its frame.">
-<meta property="og:title" content="Why can a gyroscope rise on a fixed pivot?">
-<meta property="og:description" content="Where the energy comes from, what the rim weight does and why the axle tilts upward.">
+<title>Rise of a gyroscope on a fixed pivot | Theory</title>
+<meta name="description" content="A worked derivation of the rise of a gyroscope with a mass on its frame. From torque and bearing heat to the change in height.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#142e40;background:#f3f6f6;font:16px/1.49 system-ui,sans-serif}
-main{max-width:970px;background:white;margin:20px auto;padding:24px clamp(18px,4vw,48px) 25px;border:1px solid #dfe7e7;border-radius:14px}
-nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600}
-a{color:#006e65;text-underline-offset:3px}
-nav{border-bottom:1px solid #d2e0e0;padding-bottom:15px}
-nav span{display:flex;gap:20px}
-header{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:12px;margin:17px 0}
-.eyebrow{font-size:12px;color:#006e65;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-h1{font:normal clamp(31px,3.8vw,42px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:8px 0 12px}
-h2{font-size:20px;letter-spacing:-.02em;margin:0 0 7px;line-height:1.26}
-p,figure{margin:0}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-svg{width:100%;height:auto;display:block;font:15px Arial,sans-serif}
-header svg{max-width:330px;justify-self:center}
-figure svg{background:#f1f7f7;border-radius:10px;margin-bottom:14px}
-strong{color:#005c56}
-.law{margin-top:23px;border-block:1px solid #cedddd;padding:17px 0 13px}
-.law h2{margin-bottom:10px}
-.line{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:18px;padding:7px 0}
-.line+.line{border-top:1px solid #e3ebeb}
-.formula{font:21px/1.25 'Cambria Math',Georgia,serif;white-space:nowrap;color:#005c56}
-.line p{font-size:15px}
-.formula b{font-style:italic}
-.formula sub{font-size:65%;line-height:0}
-.test{margin:18px 0 20px}
-footer{font-weight:500;justify-content:flex-start;gap:8px 22px;color:#435e6c}
-@media(max-width:730px){main{margin:0;border:none;border-radius:0}header,.pair,.line{grid-template-columns:minmax(0,1fr)}header svg{max-width:310px}header{margin-bottom:12px}.line{gap:4px;padding-block:12px}.pair{gap:23px}figure svg{max-width:430px;margin-inline:auto}nav{font-size:13px}nav span{gap:12px}}
-@page{size:A4;margin:13mm}
-@media print{body{font-size:10pt;background:white}main{border:0;margin:0;padding:0;max-width:none}nav,footer{display:none}header{grid-template-columns:1.75fr 1fr;margin:0 0 10pt}h1{font-size:24pt}h2{font-size:13pt}.pair{grid-template-columns:1fr 1fr;gap:18pt}.line{grid-template-columns:145pt 1fr;padding:6pt 0;gap:12pt}.line p{font-size:10pt}.formula{font-size:14pt}.test{margin-bottom:0}svg{print-color-adjust:exact}}
+body{margin:0;color:#141420;background:#f3f4f7;font:20px/1.49 "Times New Roman",Times,serif}
+main{max-width:916px;background:white;margin:20px auto;padding:24px clamp(22px,6.8vw,82px) 30px;border:1px solid #dfe1e8}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 14px/1.5 system-ui,sans-serif}
+a{color:#284f79;text-underline-offset:3px}
+nav span{display:flex;gap:22px}
+h1{font-size:clamp(23px,3vw,30px);text-align:center;text-transform:uppercase;line-height:1.2;background:#efefff;margin:26px 0 30px;padding:12px 10px;text-wrap:balance}
+h2{font-size:1.09em;margin:1.05em 0 .25em}
+p{margin:.28em 0;text-indent:2em;text-align:justify;hyphens:manual}
+sub,sup{line-height:0;font-size:70%}
+figure{margin:18px auto 16px}
+.views{display:flex;align-items:center;justify-content:center;gap:15px}
+svg{display:block;width:45%;height:auto;font:italic 18px "Times New Roman",Times,serif}
+figcaption{text-align:center;font-size:.88em;margin-top:6px;line-height:1.35;text-wrap:balance}
+.eq{display:grid;grid-template-columns:2em minmax(0,1fr) 2em;align-items:center;text-align:center;margin:10px 0;scroll-margin-top:2em}
+.eq>div{grid-column:2;display:grid;gap:6px;justify-items:center}
+.eq>span{text-align:right;font-size:.92em}
+mover>mo{font-weight:bold}math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.12em}
+#eq2 .seq,#eq3 .seq,#eq6 .seq,#eq9 .seq{column-gap:.22em}.seq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.32em 1.15em}
+p a{color:inherit;text-decoration:none}
+p a:hover{text-decoration:underline}
+.eq:target{background:#f1f1ff}
+footer{border-top:1px solid #d7dbe3;padding-top:16px;margin-top:30px}
+@media(max-width:740px){main{margin:0;border:0;padding:16px clamp(14px,4.4vw,25px) 22px}body{font-size:18px}nav,footer{font-size:13px}nav span{gap:12px}h1{margin:21px 0}p{text-align:left;text-indent:1.25em}.views{gap:0}svg{width:50%}.eq{grid-template-columns:minmax(0,1fr) 1.65em}.eq>div{grid-column:1}math{font-size:clamp(15px,4.75vw,20px)}.seq{gap:.42em .92em}}
+@media(max-width:540px){.views{flex-direction:column;gap:8px}svg{width:min(90%,290px)}figcaption{font-size:.92em}}
+@page{size:A4;margin:13mm 16mm}
+@media print{body{font-size:11pt;line-height:1.2;background:white;color:black}main{max-width:none;padding:0;border:0;margin:0}nav,footer{display:none}h1{font-size:16pt;margin:0 0 12pt;padding:5pt;print-color-adjust:exact}h2{margin:7pt 0 3pt}p{margin:2pt 0;text-align:justify}figure{margin:5pt 0}.views{flex-direction:row}svg{width:31%}.eq{margin:4pt 0;grid-template-columns:2em 1fr 2em}.eq>div{grid-column:2;gap:2pt}math{font-size:12pt}.eq:target{background:none}}
 </style></head>
 <body><main>
-<nav><a href="./">← Simulator</a><span><a href="./#equations">Full equations</a><a href="why.pdf">One-page PDF ↓</a></span></nav>
-<header>
-<div>
-<div class="eyebrow">Fixed pivot &nbsp; / &nbsp; Weight on the rim</div>
-<h1>Why can the axle rise?</h1>
-<p id="lead">The pivot stays put. The axle is free to tilt. <strong>The spinning wheel supplies the energy</strong> that lifts the gyroscope’s center of mass.</p>
-</div>
-<svg viewBox="0 0 320 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side view of a tilted axle. A wheel spins inside a frame supported by a fixed pivot. An arrow shows the axle tipping toward vertical.">
-<line x1="72" y1="156" x2="72" y2="12" stroke="#79949c" stroke-dasharray="4 5" stroke-width="1.5"/>
-<polygon points="50,175 72,147 94,175" fill="#cedce1" stroke="#456375" stroke-width="2"/>
-<line x1="37" y1="176" x2="107" y2="176" stroke="#193d54" stroke-width="4"/>
-<line x1="72" y1="147" x2="248" y2="45" stroke="#193d54" stroke-width="5"/>
-<circle cx="185" cy="82" r="52" fill="none" stroke="#6b8793" stroke-width="5"/>
-<polygon points="158,54 173,45 212,110 197,119" fill="#177b76" stroke="#005c56" stroke-width="2"/>
-<line x1="163" y1="52" x2="202" y2="116" stroke="#79c5b7" stroke-width="3"/>
-<circle cx="185" cy="82" r="7" fill="#f3f6f6" stroke="#193d54" stroke-width="3"/>
-<circle cx="211" cy="127" r="9" fill="#f7ad43" stroke="#975209" stroke-width="2"/>
-<circle cx="72" cy="147" r="7" fill="#193d54" stroke="#ffffff" stroke-width="2"/>
-<polyline points="122,108 116,101 109,96 100,91 92,88 85,87" fill="none" stroke="#00756b" stroke-width="3"/>
-<polygon points="78,86 89,82 87,93" fill="#00756b"/>
-<text x="81" y="71" fill="#006e65">Rise</text>
-<text x="6" y="141" fill="#193d54">Pivot</text>
-<text x="235" y="21" fill="#193d54">Frame</text>
-<polyline points="229,17 218,17 205,34" stroke="#597684" stroke-width="1.4" fill="none"/>
-<text x="248" y="99" fill="#006e65">Wheel</text>
-<line x1="241" y1="95" x2="202" y2="95" stroke="#006e65" stroke-width="1.4"/>
-<text x="208" y="162" fill="#8c4c0c">Rim weight</text>
-<line x1="219" y1="149" x2="213" y2="137" stroke="#975209" stroke-width="1.5"/>
-</svg>
-</header>
-<div class="pair">
+<nav><a href="./">← Simulator</a><span><a href="./#equations">Equations of motion</a><a href="why.pdf">One-page PDF ↓</a></span></nav>
+<h1>Rise of a gyroscope on a fixed pivot</h1>
+<h2>Aim of the experiment</h2>
+<p>To determine when a spinning gyroscope can raise its axle about a fixed point.</p>
+<h2>Theoretical considerations</h2>
+<p>Consider the gyroscope in Fig. 1. The axle pivots freely about <i>O</i> and makes an angle <i>θ</i> with the vertical. The wheel center <i>C</i> is at a distance <i>L</i> from <i>O</i>. A mass <i>m</i> is attached to the frame at a distance <i>d</i> from the axle. At release the frame is at rest and <i>m</i> is at its lowest point.</p>
 <figure>
-<svg viewBox="0 0 390 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Looking along the axle. Bearing drag turns the frame counterclockwise, lifting the rim weight away from the low point. Gravity pulls it back clockwise with a lever arm x.">
-<text x="17" y="24" font-size="12" font-weight="bold" fill="#486574" letter-spacing="1">LOOKING ALONG THE AXLE</text>
-<circle cx="146" cy="110" r="64" fill="#ffffff" stroke="#768f9b" stroke-width="6"/>
-<circle cx="146" cy="110" r="46" fill="#dcf0eb" stroke="#95c7bb" stroke-width="1.5"/>
-<line x1="146" y1="110" x2="146" y2="176" stroke="#78929d" stroke-width="1.7" stroke-dasharray="4 4"/>
-<line x1="146" y1="110" x2="201" y2="142" stroke="#557485" stroke-width="3"/>
-<line x1="146" y1="142" x2="193" y2="142" stroke="#8c4c0c" stroke-width="1.6"/>
-<text x="159" y="156" fill="#8c4c0c" font-weight="bold">x</text>
-<circle cx="146" cy="110" r="10" fill="#173c4c"/>
-<circle cx="146" cy="110" r="4" fill="#ffffff"/>
-<circle cx="146" cy="174" r="7" fill="#ffffff" stroke="#8c4c0c" stroke-width="2"/>
-<circle cx="201" cy="142" r="10" fill="#f7ad43" stroke="#975209" stroke-width="2"/>
-<polyline points="230,99 227,87 223,76 216,64 208,55 197,45" stroke="#00756b" stroke-width="3.5" fill="none"/>
-<polygon points="189,40 204,42 196,52" fill="#00756b"/>
-<text x="240" y="66" fill="#006e65" font-weight="bold">Bearing drag</text>
-<text x="240" y="85" fill="#006e65">turns the frame</text>
-<line x1="201" y1="152" x2="201" y2="171" stroke="#8c4c0c" stroke-width="2.3"/>
-<polygon points="201,178 196,168 206,168" fill="#8c4c0c"/>
-<text x="184" y="178" fill="#8c4c0c" font-weight="bold">F</text>
-<polyline points="233,145 229,154 224,162 219,170 212,178 205,184" stroke="#a95b0c" stroke-width="3.5" fill="none"/>
-<polygon points="195,191 204,178 211,188" fill="#a95b0c"/>
-<text x="240" y="150" fill="#8c4c0c" font-weight="bold">Gravity</text>
-<text x="240" y="169" fill="#8c4c0c">pulls it back</text>
-<text x="14" y="114" fill="#193d54">Axle</text>
-<line x1="50" y1="110" x2="132" y2="110" stroke="#486574" stroke-width="1.3"/>
-<text x="14" y="182" fill="#193d54">Low point</text>
-<line x1="89" y1="177" x2="136" y2="175" stroke="#486574" stroke-width="1.3"/>
+<div class="views">
+<svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side view. The axle OC of length L makes angle θ with the vertical. C has height z above O. The projection of the rim mass is below C by a distance minus u.">
+<line x1="52" y1="150" x2="52" y2="14" stroke="#151521" stroke-width="1.4"/>
+<polygon points="52,9 48,20 56,20" fill="#151521"/>
+<line x1="22" y1="65" x2="264" y2="65" stroke="#646474" stroke-dasharray="4 4"/>
+<line x1="22" y1="150" x2="54" y2="150" stroke="#646474"/>
+<line x1="29" y1="67" x2="29" y2="148" stroke="#151521"/>
+<polygon points="29,65 26,74 32,74" fill="#151521"/>
+<polygon points="29,150 26,141 32,141" fill="#151521"/>
+<text x="14" y="112" fill="#151521">z</text>
+<polygon points="39,168 52,150 65,168" fill="#e1e3e7" stroke="#151521" stroke-width="1.3"/>
+<line x1="33" y1="168" x2="71" y2="168" stroke="#151521" stroke-width="2"/>
+<line x1="52" y1="150" x2="240" y2="41.4" stroke="#121620" stroke-width="3.1"/>
+<circle cx="52" cy="150" r="3.7" fill="#11111b"/>
+<polyline points="52,115 58,115.5 64,117.1 69.5,119.7 74.5,123.2 78.8,127.5 82.3,132.5" stroke="#151521" stroke-width="1.3" fill="none"/>
+<text x="68" y="110" fill="#151521">θ</text>
+<text x="67" y="161" fill="#151521">O</text>
+<text x="121" y="101" fill="#151521">L</text>
+<polygon points="161,11 169,6.5 234,119 226,123.5" fill="#d2d7e5" stroke="#121620" stroke-width="1.6"/>
+<circle cx="199.2" cy="65" r="4.4" fill="#ffffff" stroke="#151521" stroke-width="1.7"/>
+<text x="181" y="91" fill="#151521">C</text>
+<polyline points="199.2,65 232,65 231.7,70.7 230,76.2 227.6,81.4 224.3,86.1 220.3,90.1 215.6,93.4" stroke="#151521" stroke-width="1.1" fill="none"/>
+<text x="232" y="93" fill="#151521">θ</text>
+<line x1="222.2" y1="104.8" x2="263" y2="104.8" stroke="#646474" stroke-dasharray="3 3"/>
+<circle cx="222.2" cy="104.8" r="5.2" fill="#203572"/>
+<line x1="256" y1="68" x2="256" y2="102" stroke="#151521"/>
+<polygon points="256,65 253,73 259,73" fill="#151521"/>
+<polygon points="256,105 253,97 259,97" fill="#151521"/>
+<text x="260" y="90" fill="#151521">−u</text>
+<text x="238" y="123" fill="#203572">m</text>
+<text x="133" y="171" fill="#151521">(a)</text>
 </svg>
-<figcaption><h2>Why the weight matters</h2>
-<p id="weight">Friction in the bearings slows the wheel and turns the frame. The frame carries the weight away from its low point. Gravity pulls it back. This braking effect can reduce the whole gyro’s angular momentum along the axle.</p></figcaption>
-</figure>
-<figure>
-<svg viewBox="0 0 390 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two angular momentum arrows start at the same point. The later arrow is shorter, so it must point more steeply upward to reach the same dashed height.">
-<text x="17" y="24" font-size="12" font-weight="bold" fill="#486574" letter-spacing="1">TOTAL ANGULAR MOMENTUM</text>
-<line x1="47" y1="66" x2="359" y2="66" stroke="#6a8893" stroke-width="1.6" stroke-dasharray="5 4"/>
-<line x1="67" y1="176" x2="67" y2="48" stroke="#8aa4ac" stroke-width="1.6" stroke-dasharray="4 4"/>
-<polyline points="39,66 30,66 30,176 39,176" stroke="#526f7e" stroke-width="1.8" fill="none"/>
-<line x1="45" y1="176" x2="68" y2="176" stroke="#526f7e" stroke-width="1.4"/>
-<text x="47" y="47" fill="#405e70">Same vertical component</text>
-<line x1="67" y1="176" x2="330" y2="71" stroke="#30526b" stroke-width="4"/>
-<polygon points="343,66 329,78 324,65" fill="#30526b"/>
-<polyline points="67,147 75,148 83,152 89,157 94,165" stroke="#4a687b" stroke-width="1.5" fill="none"/>
-<text x="99" y="144" fill="#30526b" font-size="17">φ</text>
-<line x1="67" y1="176" x2="119" y2="77" stroke="#00756b" stroke-width="4.5"/>
-<polygon points="125,66 124,83 111,76" fill="#00756b"/>
-<circle cx="67" cy="176" r="5" fill="#173c4c"/>
-<text x="135" y="89" fill="#006e65" font-weight="bold">Later</text>
-<text x="135" y="108" fill="#006e65">shorter</text>
-<text x="274" y="120" fill="#30526b" font-weight="bold">Earlier</text>
-<text x="274" y="139" fill="#30526b">longer</text>
-<text x="117" y="181" fill="#486574" font-size="14">The axle itself stays the same length.</text>
+<svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End view looking toward O. The mass m has turned through ψ from the bottom. Its sideways offset x is the moment arm of the downward force component F.">
+<circle cx="138" cy="79" r="65" fill="none" stroke="#171725" stroke-width="2"/>
+<circle cx="138" cy="79" r="54" fill="#f3f4f9" stroke="#858596" stroke-width="1"/>
+<line x1="138" y1="79" x2="138" y2="148" stroke="#565668" stroke-dasharray="4 4"/>
+<line x1="138" y1="79" x2="184" y2="125" stroke="#151521" stroke-width="1.7"/>
+<circle cx="138" cy="79" r="4.4" fill="#ffffff" stroke="#151521" stroke-width="1.8"/>
+<text x="119" y="74" fill="#151521">C</text>
+<text x="169" y="99" fill="#151521">d</text>
+<polyline points="138,102 142.5,101.6 146.8,100.3 150.8,98.1 154.3,95.3" stroke="#151521" fill="none" stroke-width="1.2"/>
+<text x="143" y="114" fill="#151521">ψ</text>
+<line x1="138" y1="125" x2="184" y2="125" stroke="#151521"/>
+<polygon points="138,125 146,122 146,128" fill="#151521"/>
+<polygon points="184,125 176,122 176,128" fill="#151521"/>
+<text x="158" y="121" fill="#151521">x</text>
+<circle cx="138" cy="144" r="4" fill="#ffffff" stroke="#151521" stroke-width="1.2"/>
+<circle cx="184" cy="125" r="5.4" fill="#203572"/>
+<text x="196" y="130" fill="#203572">m</text>
+<line x1="184" y1="125" x2="184" y2="160" stroke="#203572" stroke-width="1.8"/>
+<polygon points="184,165 180,154 188,154" fill="#203572"/>
+<text x="192" y="159" fill="#203572">F</text>
+<polyline points="222,80 221,68 219,56.9 215,45 210.7,37 204.7,28" stroke="#203572" stroke-width="1.8" fill="none"/>
+<polygon points="199,21 210,27 203,33" fill="#203572"/>
+<text x="231" y="58" fill="#203572">τ</text>
+<text x="129" y="171" fill="#151521">(b)</text>
 </svg>
-<figcaption><h2>Why the axle tips up</h2>
-<p id="tilt">Picture angular momentum as an arrow pointing nearly along the axle. Gravity pulls straight down, so the vertical part of that arrow stays fixed. As the arrow shortens, it must point more upright to reach the same dashed line.</p></figcaption>
-</figure>
 </div>
-<section class="law">
-<h2>Newton-Euler mechanics for this model</h2>
-<div class="line"><div class="formula"><i>τ</i><sub>b</sub> = <i>β</i> (<i>Ω</i> − <i>ω</i>)</div>
-<p id="drag"><strong>Bearing drag.</strong> The wheel and frame spin at rates <i>Ω</i> and <i>ω</i> about the axle. We model the twist on the frame as their speed difference times a drag coefficient <i>β</i>. The wheel feels the opposite twist.</p></div>
-<div class="line"><div class="formula"><i>τ</i><sub>axle</sub> = −<i>Fx</i></div>
-<p id="brake"><strong>Gravity about the axle.</strong> <i>F</i> is the part of gravity’s pull on the rim weight that lies in the wheel’s plane. The sideways offset <i>x</i> gives it leverage. The minus sign means a twist back toward the low point.</p></div>
-<div class="line"><div class="formula">d<b>H</b>/d<i>t</i> = <b>r</b> × <b>W</b></div>
-<p id="torque"><strong>External torque.</strong> The total weight <i>W</i> acts at the center of mass, a vector <i>r</i> from the pivot. The support force has no lever arm. Only gravity changes the total angular momentum <i>H</i> about the pivot.</p></div>
-<div class="line"><div class="formula"><i>H</i><sub>vertical</sub> = |<b>H</b>| cos <i>φ</i></div>
-<p id="angle"><strong>Geometry.</strong> The arrow’s length is |<i>H</i>|. Its angle from vertical is <i>φ</i>. A fast-spinning gyro’s axle can wobble around this arrow. The drawing shows the overall trend.</p></div>
-<div class="line"><div class="formula">−Δ<i>T</i> = <i>Mg</i> Δ<i>z</i> + <i>Q</i></div>
-<p id="energy"><strong>Energy.</strong> The drop in kinetic energy <i>T</i> pays for lifting the center of mass and for heat <i>Q</i> in the bearings. <i>M</i> is total mass, <i>g</i> is gravitational acceleration and Δ<i>z</i> is the rise in height.</p></div>
-</section>
-<p class="test" id="test"><strong>Try moving the same weight onto the axle.</strong> Gravity then has no leverage around the axle. With the same bearing drag, the sustained rise disappears in this model.</p>
-<footer><a href="./">Try the comparison</a><a href="./#equations">See the full model</a><a href="https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/99f271d601bb3d9d04e8b8ce0c73cb7a_MIT16_07F09_Lec30.pdf">MIT mechanics notes</a></footer>
+<figcaption><b><i>Fig. 1.</i></b> (a) Vertical plane through the axle. (b) View along the axle toward the pivot.</figcaption>
+</figure>
+<p>We measure <i>ψ</i> from the lowest point of the rim. Projecting <i>OC</i> and <i>d</i> cos <i>ψ</i> onto the vertical gives the height <i>z</i> of <i>C</i> above <i>O</i> and the signed height <i>u</i> of <i>m</i> relative to <i>C</i>, respectively.</p>
+<div class="eq" id="eq1"><div>
+<div class="seq"><math display="block"><mi>z</mi><mo>=</mo><mi>L</mi><mspace width="0.15em"/><mi>cos</mi><mspace width="0.14em"/><mi>θ</mi><mo>,</mo></math><math display="block"><mi>u</mi><mo>=</mo><mo>−</mo><mo>(</mo><mi>d</mi><mspace width="0.15em"/><mi>cos</mi><mspace width="0.14em"/><mi>ψ</mi><mo>)</mo><mspace width="0.15em"/><mi>sin</mi><mspace width="0.14em"/><mi>θ</mi><mo>.</mo></math></div>
+</div><span>(1)</span></div>
+<p>Let <i>g</i> be the acceleration due to gravity. The component <i>F</i> = <i>mg</i> sin <i>θ</i> of the weight in the wheel plane has moment arm <i>x</i> = <i>d</i> sin <i>ψ</i>. Taking the spin direction as positive, the torque about <i>OC</i> is</p>
+<div class="eq" id="eq2"><div>
+<div class="seq"><math display="block"><msub><mi>τ</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><mo>−</mo><mi>F</mi><mi>x</mi><mo>=</mo><mo>−</mo><mo>(</mo><mi>m</mi><mi>g</mi><mspace width="0.15em"/><mi>sin</mi><mspace width="0.14em"/><mi>θ</mi><mo>)</mo><mo>(</mo><mi>d</mi><mspace width="0.15em"/><mi>sin</mi><mspace width="0.14em"/><mi>ψ</mi><mo>)</mo></math><math display="block"><mo>=</mo><mo>−</mo><mi>m</mi><mi>g</mi><mi>d</mi><mspace width="0.15em"/><mi>sin</mi><mspace width="0.14em"/><mi>θ</mi><mspace width="0.15em"/><mi>sin</mi><mspace width="0.14em"/><mi>ψ</mi><mo>.</mo></math></div>
+</div><span>(2)</span></div>
+<p>Gravity thus opposes the displacement. Its torque about the axle vanishes for <i>d</i> = 0. Of the total mass <i>M</i>, the part <i>M</i> − <i>m</i> is centered at <i>C</i>. Hence the gravitational potential energy is</p>
+<div class="eq" id="eq3"><div>
+<div class="seq"><math display="block"><mi>U</mi><mo>=</mo><mo>(</mo><mi>M</mi><mo>−</mo><mi>m</mi><mo>)</mo><mi>g</mi><mi>z</mi><mo>+</mo><mi>m</mi><mi>g</mi><mo>(</mo><mi>z</mi><mo>+</mo><mi>u</mi><mo>)</mo></math><math display="block"><mo>=</mo><mi>M</mi><mi>g</mi><mi>z</mi><mo>−</mo><mi>m</mi><mi>g</mi><mi>z</mi><mo>+</mo><mi>m</mi><mi>g</mi><mi>z</mi><mo>+</mo><mi>m</mi><mi>g</mi><mi>u</mi></math><math display="block"><mo>=</mo><mi>M</mi><mi>g</mi><mi>z</mi><mo>+</mo><mi>m</mi><mi>g</mi><mi>u</mi><mo>.</mo></math></div>
+</div><span>(3)</span></div>
+<p>The axle precesses about the vertical at a rate <i>ν</i>. Its projection along <i>OC</i> is <i>ν</i> cos <i>θ</i>. A change in tilt is a rotation about an axis perpendicular to <i>OC</i>. Thus the frame’s angular velocity <i>ω</i> about the axle is</p>
+<div class="eq" id="eq4"><div>
+<math display="block"><mi>ω</mi><mo>=</mo><mover accent="true"><mi>ψ</mi><mo>˙</mo></mover><mo>+</mo><mi>ν</mi><mspace width="0.15em"/><mi>cos</mi><mspace width="0.14em"/><mi>θ</mi><mo>.</mo></math>
+</div><span>(4)</span></div>
+<p>Let <i>Ω</i> and <i>J</i> be the wheel’s angular velocity and moment of inertia about <i>OC</i>. The bearing exerts torques <i>τ</i> on the frame and −<i>τ</i> on the wheel. We assume viscous friction with coefficient <i>β</i>. Subtracting the power received by the frame from the power lost by the wheel gives the rate at which the bearing produces heat <i>Q</i>.</p>
+<div class="eq" id="eq5"><div>
+<div class="seq"><math display="block"><mi>τ</mi><mo>=</mo><mi>β</mi><mo>(</mo><mi>Ω</mi><mo>−</mo><mi>ω</mi><mo>)</mo><mo>,</mo></math><math display="block"><mi>J</mi><mover accent="true"><mi>Ω</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi>τ</mi><mo>,</mo></math><math display="block"><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mi>τ</mi><mi>Ω</mi><mo>−</mo><mi>τ</mi><mi>ω</mi><mo>=</mo><mi>τ</mi><mo>(</mo><mi>Ω</mi><mo>−</mo><mi>ω</mi><mo>)</mo><mo>.</mo></math></div>
+</div><span>(5)</span></div>
+<p>A dot denotes differentiation with respect to time <i>t</i>. For the spin energy <i>T</i><sub>s</sub>, <a href="#eq5">(5)</a> gives</p>
+<div class="eq" id="eq6"><div>
+<div class="seq"><math display="block"><msub><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mi mathvariant="normal">s</mi></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">d</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>(</mo><mfrac><mrow><mi>J</mi><msup><mi>Ω</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><mi>J</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><mn>2</mn><mi>Ω</mi><mover accent="true"><mi>Ω</mi><mo>˙</mo></mover><mo>)</mo></math><math display="block"><mo>=</mo><mi>J</mi><mi>Ω</mi><mover accent="true"><mi>Ω</mi><mo>˙</mo></mover><mo>=</mo><mi>Ω</mi><mo>(</mo><mo>−</mo><mi>τ</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi>τ</mi><mi>Ω</mi><mo>.</mo></math></div>
+</div><span>(6)</span></div>
+<p>Let <i>K</i> be the kinetic energy of the frame and of all wheel motion other than spin. As the fixed pivot does no work, conservation of energy gives</p>
+<div class="eq" id="eq7"><div>
+<math display="block"><msub><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mi mathvariant="normal">s</mi></msub><mo>+</mo><mover accent="true"><mi>K</mi><mo>˙</mo></mover><mo>+</mo><mover accent="true"><mi>U</mi><mo>˙</mo></mover><mo>+</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mn>0</mn><mo>.</mo></math>
+</div><span>(7)</span></div>
+<p>Substituting <a href="#eq5">(5)</a> and <a href="#eq6">(6)</a> into <a href="#eq7">(7)</a>, expanding the last term and canceling the terms in <i>τΩ</i>, we obtain</p>
+<div class="eq" id="eq8"><div>
+<math display="block"><mo>−</mo><mi>τ</mi><mi>Ω</mi><mo>+</mo><mover accent="true"><mi>K</mi><mo>˙</mo></mover><mo>+</mo><mover accent="true"><mi>U</mi><mo>˙</mo></mover><mo>+</mo><mi>τ</mi><mo>(</mo><mi>Ω</mi><mo>−</mo><mi>ω</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>,</mo></math>
+<math display="block"><mo>−</mo><mi>τ</mi><mi>Ω</mi><mo>+</mo><mover accent="true"><mi>K</mi><mo>˙</mo></mover><mo>+</mo><mover accent="true"><mi>U</mi><mo>˙</mo></mover><mo>+</mo><mi>τ</mi><mi>Ω</mi><mo>−</mo><mi>τ</mi><mi>ω</mi><mo>=</mo><mn>0</mn><mo>,</mo></math>
+<math display="block"><mover accent="true"><mi>K</mi><mo>˙</mo></mover><mo>+</mo><mover accent="true"><mi>U</mi><mo>˙</mo></mover><mo>=</mo><mi>τ</mi><mi>ω</mi><mo>.</mo></math>
+</div><span>(8)</span></div>
+<p>When <i>ψ</i> is constant, <a href="#eq4">(4)</a> gives <i>ω</i> = <i>ν</i> cos <i>θ</i>, so the bearing can still do work. Integrating <a href="#eq8">(8)</a> from release, when <i>K</i> = 0, and using <a href="#eq3">(3)</a>, we obtain the work <i>W</i> on the frame. The symbol Δ denotes the change since release.</p>
+<div class="eq" id="eq9"><div>
+<div class="seq"><math display="block"><mi>W</mi><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>τ</mi><mi>ω</mi><mspace width="0.16em"/><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mi mathvariant="normal">Δ</mi><mi>K</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>U</mi></math><math display="block"><mo>=</mo><mi>K</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>U</mi></math><math display="block"><mo>=</mo><mi>K</mi><mo>+</mo><mi>M</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>+</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>u</mi><mo>.</mo></math></div>
+</div><span>(9)</span></div>
+<p>Subtracting <i>K</i> and <i>mg</i> Δ<i>u</i> from both sides of <a href="#eq9">(9)</a> and dividing by <i>Mg</i> gives</p>
+<div class="eq" id="eq10"><div>
+<div class="seq"><math display="block"><mi>M</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mi>W</mi><mo>−</mo><mi>K</mi><mo>−</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>u</mi><mo>,</mo></math><math display="block"><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>−</mo><mi>K</mi><mo>−</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>u</mi></mrow><mrow><mi>M</mi><mi>g</mi></mrow></mfrac><mo>.</mo></math></div>
+</div><span>(10)</span></div>
+<p>For an initial tilt <i>θ</i><sub>0</sub>, <a href="#eq1">(1)</a> gives Δ<i>z</i> = <i>L</i>(cos <i>θ</i> − cos <i>θ</i><sub>0</sub>). By <a href="#eq10">(10)</a> the axle is above its release position if and only if <b><i>W</i> &gt; <i>K</i> + <i>mg</i> Δ<i>u</i></b>. For the center of mass, <i>Mg</i> Δ<i>z</i><sub>cm</sub> = Δ<i>U</i> = <i>W</i> − <i>K</i>. If <i>ω</i> remains zero, <a href="#eq9">(9)</a> gives <i>W</i> = 0. Since <i>K</i> ≥ 0, the center of mass cannot rise.</p>
+<footer><a href="./#equations">Check the derivation in the simulator</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/fixed-pivot.js">Equations in the code</a></footer>
 </main></body></html>

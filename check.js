@@ -61,4 +61,43 @@ for (const run of [free, braked, steady, integrate(loaded)]) {
     heat = d.heat_J;
   }
 }
-console.log('Passed release, steady precession, bearing transfer, gravity torque and energy checks.');
+
+// Check the worked derivation for the same mass on the rim and on the axle.
+// Integrate sampled bearing power and torque independently of the RK4 solver.
+for (const offset of [0.03125, 0]) {
+  const {model: gyro, series} = integrate({
+    cage:true, extra:0.00724, offset, seconds:58, samplesPerSec:100
+  });
+  const {mass:M, extra:load, g, L, J, beta} = gyro;
+  const start = series[0], toRad = Math.PI/30;
+  const torque = d => beta * d.relative_rpm * toRad;
+  const power = d => torque(d) * d.frame_rpm * toRad;
+  let W = 0, impulse = 0;
+  for (let i=1; i<series.length; i++) {
+    const prev = series[i-1], d = series[i], dt = d.time_s-prev.time_s;
+    W += (power(prev)+power(d))*dt/2;
+    impulse += (torque(prev)+torque(d))*dt/2;
+
+    // K excludes the wheel's axial spin and starts at zero.
+    const K = d.mechanical_J - d.potential_J - d.rotor_H**2/(2*J);
+    const dzCM = (d.cm_mm-start.cm_mm)/1000;
+    const du = offset*(d.up_x-start.up_x);
+    const dc = Math.cos(d.tilt_deg*rad)-Math.cos(start.tilt_deg*rad);
+    const dz = L*dc;
+    // Allow for trapezoidal quadrature of the sampled oscillatory power.
+    close(W-K, M*g*dzCM, 2e-6, 'Work and center-of-mass rise');
+    close(W-K-load*g*du, M*g*dz, 2e-6, 'Work and axle rise');
+
+    // V is the vertical angular momentum of all motion except wheel spin.
+    const V = d.vertical_H - d.rotor_H*d.up_z;
+    close(impulse, start.rotor_H-d.rotor_H, 2e-9, 'Angular impulse');
+    close(impulse*start.up_z-V, d.rotor_H*dc, 2e-9, 'Vertical momentum and tilt');
+    if (i===series.length-1) {
+      assert.ok(W>0 && impulse>0, 'The wheel transfers work and momentum in both runs');
+      const sign = offset ? 1 : -1;
+      assert.ok(sign*(W-K)>0 && sign*dzCM>0, 'Only the rim case ends above release');
+      assert.ok(sign*(W-K-load*g*du)>0 && sign*dz>0, 'Axle rise has the predicted sign');
+    }
+  }
+}
+console.log('Passed release, steady precession, bearing transfer, torque, energy and rise checks.');

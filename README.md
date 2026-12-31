@@ -1,6 +1,6 @@
 # Can a gyroscope rise on a fixed pivot?
 
-[Start with the illustrated explanation](https://victorslupic.github.io/fixed-pivot-gyroscope/why.html) · [One-page PDF](https://victorslupic.github.io/fixed-pivot-gyroscope/why.pdf)
+[Read the worked derivation](https://victorslupic.github.io/fixed-pivot-gyroscope/why.html) · [One-page PDF](https://victorslupic.github.io/fixed-pivot-gyroscope/why.pdf)
 
 [Run the interactive simulation](https://victorslupic.github.io/fixed-pivot-gyroscope/) · [Explore the live equations](https://victorslupic.github.io/fixed-pivot-gyroscope/#equations) · [Inspect the solver](fixed-pivot.js) · [Compare the data](summary.csv)
 
@@ -33,7 +33,19 @@ node test-app.js
 
 The first command checks the equations against analytic controls. The second runs the comparison, time-step convergence tests and parameter sweeps. The third embeds the solver in the template `view.html` to generate `index.html` and an identical offline copy, `Gyroscope.html`. The last checks the bundled logic with stand-in controls.
 
-The separate [illustrated guide](why.html) uses the laboratory frame. The simulator expresses the same angular momentum balance in the rotating casing frame, hence the additional coordinate term below. The guide's gravity torque about the axle is the shaft component of the total gravitational torque. The two formulas describe the same force at different levels of detail. The [printable version](why.pdf) can be rebuilt with `python guide.py` using ReportLab and the Windows fonts listed in the script.
+## Connecting the theory to the simulation
+
+The [theory](why.html) uses the wheel center as its height reference for the rim mass. With the notation below, the height of the wheel center above the pivot is $z=Lk_3$ and the height of the added mass relative to the center is $u=dk_1$. In Fig. 1, $k_1=-\sin\theta\cos\psi$ and $k_2=\sin\theta\sin\psi$. Thus the torque in (2) is $-mgd k_2$. The absolute frame rate $\omega$ in (4) is the shaft component $\omega_3$ below. It includes a contribution from precession even when the frame stays at a fixed angle to the low point.
+
+The simulator evaluates the work in (9) using the wheel's loss of spin energy less heat. In the following equations $K$ is a scalar kinetic energy, distinct from the vector $\mathbf K$ below.
+
+$$
+W=\frac{h_0^2-h^2}{2J}-Q,\qquad
+K=T-\frac{h^2}{2J},\qquad
+\Delta z=\frac{W-K-mg\,\Delta u}{Mg}.
+$$
+
+Equation (10) tests whether the axle is higher than at release. The equations of motion determine the work and kinetic energy. The [tests](check.js) independently integrate the bearing power over time and compare the predicted changes in both heights with the calculated trajectory. For the split load, the two relative height contributions cancel. The [one-page PDF](why.pdf) is built from the same HTML, MathML and diagrams with `python guide.py` using ReportLab and Times New Roman on Windows.
 
 ## Equations in the housing frame
 

@@ -55,7 +55,7 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}
 <header><div><div class="kicker">Rigid body mechanics &nbsp; / &nbsp; numerical experiment</div>
 <h1>Can a gyroscope rise on a fixed pivot?</h1>
 <p>Gravity, a spinning wheel and a freely turning frame. The support supplies no torque.</p></div>
-<div class="row"><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html"><strong>Why it rises</strong></a><a href="#equations">Equations</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope">Source code</a><button id="reset">Reset inputs</button></div></header>
+<div class="row"><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html"><strong>Theory and derivation</strong></a><a href="#equations">Equations</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope">Source code</a><button id="reset">Reset inputs</button></div></header>
 <noscript>Enable JavaScript to run the simulation, or <a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/Gyroscope.png">view the comparison plot</a>.</noscript>
 <section class="panel" id="simulation">
 <div class="controls">
@@ -110,13 +110,27 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}a{color:#006f69}
 <div class="row"><button id="csv">Save data (.csv)</button><a href="https://raw.githubusercontent.com/VictorSlupic/fixed-pivot-gyroscope/main/Gyroscope.png">Comparison plot</a><span class="sub">Numerical model with illustrative inputs · no measured trajectory</span></div>
 <section class="panel" id="equations" aria-labelledby="eqTitle">
 <div class="row eqHead"><h2 id="eqTitle">Equations of motion</h2><a href="#simulation">Back to controls ↑</a></div>
-<p><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html">See why the axle rises in pictures →</a></p>
+<p><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html">Derive the change in axle height step by step →</a></p>
 <p id="eqCase" class="eqCase"></p>
 <p id="eqWhy"></p>
 <div class="row scrub">
 <button id="eqStart">Release</button><button id="eqLate">58 s</button><button id="eqBest">Closest tilt</button>
 <input id="eqTime" type="range" min="0" max="80" step="0.0001" value="0" aria-label="Inspect equations at time in seconds">
 <output id="eqClock" for="eqTime"></output>
+</div>
+<div class="eqgrid">
+<div>
+<h3>Work transferred to the frame</h3>
+<div class="math"><var>W</var> = (<var>h</var><sub>0</sub>² − <var>h</var>²) / (2<var>J</var>) − <var>Q</var></div>
+<p>Subtract the heat <var>Q</var> from the energy lost by the spinning wheel. Of the work <var>W</var> left over, <var>K</var> goes into the kinetic energy of the frame and the wheel’s motion other than spin. The rest changes the gravitational potential energy.</p>
+<span class="reading" id="eqWork"></span>
+</div>
+<div>
+<h3>Rise above the release position</h3>
+<div class="math">Δ<var>z</var> = (<var>W</var> − <var>K</var> − <var>mg</var> Δ<var>u</var>) / (<var>Mg</var>)</div>
+<p>In <a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html#eq10">equation (10) of the theory</a>, <var>z</var> is the wheel center’s height. The term <var>mg</var> Δ<var>u</var> accounts for the shift of the extra mass relative to that center. It vanishes for a centered or balanced load.</p>
+<span class="reading" id="eqRise"></span>
+</div>
 </div>
 <p class="defs">All vectors use axes fixed to the casing. Axis 3 follows the shaft, axis 1 points down the slope of the rotor at release, and <b>k</b> is the upward vertical in those axes. Bold symbols are vectors. The notation d/d<var>t</var> means rate of change with time.</p>
 <div class="eqgrid">
@@ -348,6 +362,15 @@ function describeState(d,start){
   show('eqH','H₃ = '+fmt(d.axial_H,7)+' kg·m²/s · h = '+fmt(d.rotor_H,7)+' kg·m²/s');
   show('eqTilt','θ = '+fmt(d.tilt_deg,3)+'° · Height above pivot = '+fmt(d.cm_mm,3)+' mm');
   show('eqEnergy','ΔT = '+fmt(dt,6)+' J · ΔU = '+fmt(du,6)+' J · Q = '+fmt(d.heat_J,6)+' J');
+  // The wheel's loss of spin energy is bearing work plus heat. The
+  // independent test in check.js integrates bearing power directly.
+  const spinEnergy=d.rotor_H**2/(2*m.J);
+  const work=start.rotor_H**2/(2*m.J)-spinEnergy-d.heat_J;
+  const other=d.mechanical_J-d.potential_J-spinEnergy;
+  const loadShift=m.Kx*(d.up_x-start.up_x);
+  const rise=(work-other-loadShift)/(m.mass*m.g);
+  show('eqWork','W = '+fmt(work,6)+' J · K = '+fmt(other,6)+' J · W − K = '+fmt(work-other,6)+' J');
+  show('eqRise','mg Δu = '+fmt(loadShift,6)+' J · Wheel center = '+fmt(1000*rise,3)+' mm · Center of mass = '+fmt(d.cm_mm-start.cm_mm,3)+' mm');
   show('eqVertical','H · k = '+fmt(d.vertical_H,9)+' kg·m²/s');
 }
 function solve(p){

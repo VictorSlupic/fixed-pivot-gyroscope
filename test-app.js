@@ -7,7 +7,15 @@ assert(!html.includes('/* SOLVER */'));
 const guide=fs.readFileSync(path.join(__dirname,'why.html'),'utf8');
 assert(html.includes('fixed-pivot-gyroscope/why.html'));
 assert(guide.includes('href="why.pdf"') && guide.includes('href="./#equations"'));
-assert(!/\d/.test(guide.split('<body>')[1].replace(/<[^>]+>/g,'')), 'Keep the guide free of numeric results');
+// The lab numbers its figure and equations. No measured or simulated values.
+const prose=guide.split('<body>')[1]
+  .replace(/<math\b[^>]*>[\s\S]*?<\/math>/g,'').replace(/<[^>]+>/g,'')
+  .replace(/Fig\. 1|\(\d+\)|0/g,'');
+assert(!/\d/.test(prose), 'Keep numeric results in the simulator');
+const labels=[...guide.matchAll(/class="eq" id="eq(\d+)"/g)].map(m=>Number(m[1]));
+assert.deepEqual(labels,Array.from({length:10},(_,i)=>i+1));
+for(const [,label] of guide.matchAll(/href="#eq(\d+)"/g))assert(labels.includes(Number(label)));
+assert(guide.includes('Theoretical considerations') && html.includes('why.html#eq10'));
 assert(fs.readFileSync(path.join(__dirname,'why.pdf')).subarray(0,5).toString()==='%PDF-');
 const pen=new Proxy({},{get:(obj,key)=>obj[key]??(()=>{})});
 const ids=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],{
@@ -36,11 +44,14 @@ const vertical=ids.eqVertical.textContent;
 ids.eqStart.onclick();
 assert.equal(ids.clock.value,'0.00 s');
 assert.match(ids.eqBearing.textContent,/1\.047198 mN·m/);
+assert.match(ids.eqRise.textContent,/Wheel center = 0\.000 mm · Center of mass = 0\.000 mm/);
 assert.match(ids.eqGravity.textContent,/ = 0\.000000 mN·m/);
 ids.eqTime.oninput({target:{value:'58'}});
 assert.equal(ids.angleNow.textContent,'14.04°');
 assert.match(ids.eqGravity.textContent,/−0\.282950 mN·m/);
 assert.match(ids.eqBearing.textContent,/0\.362687 mN·m/);
+assert.match(ids.eqWork.textContent,/W = 0\.045751 J · K = 0\.000310 J · W − K = 0\.045441 J/);
+assert.match(ids.eqRise.textContent,/mg Δu = 0\.001628 J · Wheel center = 28\.265 mm · Center of mass = 29\.315 mm/);
 assert.equal(ids.eqVertical.textContent,vertical);
 ids.eqBest.onclick();assert.equal(ids.angleNow.textContent,'0.445°');
 console.log(ids.outcome.textContent,ids.motion.textContent);
@@ -55,6 +66,7 @@ ids.drag.value='1';ids.load.value='axial';ids.load.onchange();
 assert.equal(ids.clock.value,'0.00 s');assert.match(ids.outcome.textContent,/69\.970°/);
 assert.equal(ids.eqD.textContent,'0.00000');
 ids.eqLate.onclick();assert.match(ids.eqGravity.textContent,/ = 0\.000000 mN·m/);
+assert.match(ids.eqRise.textContent,/mg Δu = 0\.000000 J · Wheel center = (−[\d.]+) mm · Center of mass = \1 mm/);
 for(const name of ['sym','bare','split']){
   ids.load.value=name;ids.load.onchange();
   assert.equal(ids.eqD.textContent,'0.00000');
