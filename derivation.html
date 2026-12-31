@@ -1,0 +1,269 @@
+<article id="derivation" class="panel" aria-labelledby="deriv-title">
+<h2 id="deriv-title">Derivation of the equations of motion</h2>
+<p>Consider a spinning wheel mounted in a frame. We hold one end of the shaft at a fixed point <i>O</i> and release the frame. We want to find the angle <i>θ</i> that the shaft makes with the vertical at any time <i>t</i>.</p>
+<nav class="jump" aria-label="Sections of the derivation"><a href="#frame-equations">Equations of motion</a><a href="#tilt-equation">Tilt of the shaft</a><a href="#symmetric-case">Symmetric case</a></nav>
+
+<h3>1. Position of the center of mass</h3>
+<p>Let <i>L</i> be the distance from the pivot to the center of the wheel. The frame and wheel have masses <i>m</i><sub>f</sub> and <i>m</i><sub>w</sub>. Their centers coincide at <i>C</i>. We attach a mass <i>m</i> to the frame at a distance <i>d</i> from the shaft.</p>
+<!-- AXES -->
+<p>We choose three perpendicular axes fixed to the frame. The unit vector <b>e</b><sub>3</sub> points along the shaft from <i>O</i> to <i>C</i>, and <b>e</b><sub>1</sub> points from <i>C</i> toward the added mass. At release, <b>e</b><sub>1</sub> points down the slope of the wheel. We write the upward unit vector <b>k</b> in these axes.</p>
+<div class="step" id="d1"><div>
+  <div class="line"><math displaystyle="true"><mi mathvariant="normal">𝐤</mi><mo>=</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mi>c</mi><mo>=</mo><mi mathvariant="normal">𝐤</mi><mo>·</mo><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>=</mo><mi mathvariant="normal">cos</mi><mi>θ</mi></math></div>
+</div><span>(1)</span></div>
+<p>The total mass is <i>M</i> = <i>m</i><sub>f</sub> + <i>m</i><sub>w</sub> + <i>m</i>. To locate its center of mass, multiply each position vector by the corresponding mass and add.</p>
+<div class="step" id="d2"><div>
+  <div class="line"><math displaystyle="true"><mi>M</mi><msub><mi mathvariant="normal">𝐫</mi><mrow><mi mathvariant="normal">cm</mi></mrow></msub><mo>=</mo><mo>(</mo><msub><mi>m</mi><mi>f</mi></msub><mo>+</mo><msub><mi>m</mi><mi>w</mi></msub><mo>)</mo><mi>L</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math><math displaystyle="true"><mo>+</mo><mi>m</mi><mo>(</mo><mi>d</mi><msub><mi mathvariant="normal">𝐞</mi><mn>1</mn></msub><mo>+</mo><mi>L</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>m</mi><mi>d</mi><msub><mi mathvariant="normal">𝐞</mi><mn>1</mn></msub><mo>+</mo><mo>(</mo><msub><mi>m</mi><mi>f</mi></msub><mo>+</mo><msub><mi>m</mi><mi>w</mi></msub><mo>+</mo><mi>m</mi><mo>)</mo><mi>L</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>m</mi><mi>d</mi><msub><mi mathvariant="normal">𝐞</mi><mn>1</mn></msub><mo>+</mo><mi>M</mi><mi>L</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+</div><span>(2)</span></div>
+<p>Write <i>μ</i> = <i>md</i>. If the mass is split equally between opposite sides, the two terms in <i>d</i> cancel and <i>μ</i> = 0. Taking the component along <b>k</b> gives the heights of the wheel center and of the center of mass above the pivot.</p>
+<div class="step" id="d3"><div>
+  <div class="line"><math displaystyle="true"><mi>z</mi><mo>=</mo><mi>L</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>·</mo><mi mathvariant="normal">𝐤</mi><mo>=</mo><mi>L</mi><mi>c</mi></math></div>
+  <div class="line"><math displaystyle="true"><msub><mi>z</mi><mrow><mi mathvariant="normal">cm</mi></mrow></msub><mo>=</mo><msub><mi mathvariant="normal">𝐫</mi><mrow><mi mathvariant="normal">cm</mi></mrow></msub><mo>·</mo><mi mathvariant="normal">𝐤</mi><mo>=</mo><mi>L</mi><mi>c</mi><mo>+</mo><mfrac><mrow><mi>μ</mi><mi>a</mi></mrow><mrow><mi>M</mi></mrow></mfrac></math></div>
+</div><span>(3)</span></div>
+
+<h3>2. Torque about the pivot</h3>
+<p>The support force acts at <i>O</i>. Its lever arm is zero, and its point of application is stationary. It therefore supplies neither torque about <i>O</i> nor work. The bearing torques on the frame and wheel cancel when we consider the assembly as a whole.</p>
+<p>The only remaining external torque is due to the weight −<i>Mg</i><b>k</b>, where <i>g</i> is the acceleration due to gravity. For convenience let <b>K</b> = <i>Mg</i><b>r</b><sub>cm</sub>. From <a href="#d2">(2)</a>,</p>
+<div class="step" id="d4"><div>
+  <div class="line"><math displaystyle="true"><mi mathvariant="normal">𝐊</mi><mo>=</mo><mo>(</mo><msub><mi>K</mi><mi>x</mi></msub><mo>,</mo><mn>0</mn><mo>,</mo><msub><mi>K</mi><mi>z</mi></msub><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><msub><mi>K</mi><mi>x</mi></msub><mo>=</mo><mi>g</mi><mi>μ</mi><mo>,</mo><mspace width=".55em"/><msub><mi>K</mi><mi>z</mi></msub><mo>=</mo><mi>M</mi><mi>g</mi><mi>L</mi></math></div>
+</div><span>(4)</span></div>
+<p>Substituting <a href="#d1">(1)</a> and <a href="#d4">(4)</a> into the moment of the weight about <i>O</i>, we obtain</p>
+<div class="step" id="d5"><div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">𝛕</mi><mi>g</mi></msub><mo>=</mo><msub><mi mathvariant="normal">𝐫</mi><mrow><mi mathvariant="normal">cm</mi></mrow></msub><mo>×</mo><mo>(</mo><mo>−</mo><mi>M</mi><mi>g</mi><mi mathvariant="normal">𝐤</mi><mo>)</mo><mo>=</mo><mo>−</mo><mi mathvariant="normal">𝐊</mi><mo>×</mo><mi mathvariant="normal">𝐤</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><mo>(</mo><msub><mi>K</mi><mi>x</mi></msub><mo>,</mo><mn>0</mn><mo>,</mo><msub><mi>K</mi><mi>z</mi></msub><mo>)</mo><mo>×</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>(</mo><msub><mi>K</mi><mi>z</mi></msub><mi>b</mi><mo>,</mo></math><math displaystyle="true"><msub><mi>K</mi><mi>x</mi></msub><mi>c</mi><mo>−</mo><msub><mi>K</mi><mi>z</mi></msub><mi>a</mi><mo>,</mo></math><math displaystyle="true"><mo>−</mo><msub><mi>K</mi><mi>x</mi></msub><mi>b</mi><mo>)</mo></math></div>
+</div><span>(5)</span></div>
+<p>In particular, the torque about the shaft is −<i>gμb</i>. It vanishes at release, when <i>b</i> = 0. As the frame turns, <i>b</i> can change even though the pivot stays fixed.</p>
+
+<h3>3. Moment of inertia about the pivot</h3>
+<p>Let <b>ω</b> = (<i>p</i>, <i>q</i>, <i>r</i>) be the angular velocity of the frame. First imagine that the wheel is locked to the frame. A particle of mass <i>m</i> at position <b>ρ</b> has velocity <b>ω</b> × <b>ρ</b>. Its angular momentum about <i>O</i> is</p>
+<div class="step" id="d6"><div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">𝐇</mi><mi>m</mi></msub><mo>=</mo><mi mathvariant="normal">𝛒</mi><mo>×</mo><mi>m</mi><mo>(</mo><mi mathvariant="normal">𝛚</mi><mo>×</mo><mi mathvariant="normal">𝛒</mi><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>m</mi><mo>[</mo><mo>(</mo><mi mathvariant="normal">𝛒</mi><mo>·</mo><mi mathvariant="normal">𝛒</mi><mo>)</mo><mi mathvariant="normal">𝛚</mi><mo>−</mo><mi mathvariant="normal">𝛒</mi><mo>(</mo><mi mathvariant="normal">𝛒</mi><mo>·</mo><mi mathvariant="normal">𝛚</mi><mo>)</mo><mo>]</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>m</mi><mo>[</mo><mo>(</mo><mi mathvariant="normal">𝛒</mi><mo>·</mo><mi mathvariant="normal">𝛒</mi><mo>)</mo><mi mathvariant="normal">𝐈</mi><mo>−</mo><mi mathvariant="normal">𝛒</mi><msup><mi mathvariant="normal">𝛒</mi><mi>T</mi></msup><mo>]</mo><mi mathvariant="normal">𝛚</mi></math></div>
+</div><span>(6)</span></div>
+<p>Here <b>I</b> is the identity matrix and the superscript T denotes transpose. The matrix multiplying <b>ω</b> is the inertia matrix of the particle. For the added mass, substitute <b>ρ</b> = (<i>d</i>, 0, <i>L</i>) into <a href="#d6">(6)</a>.</p>
+<div class="step" id="d7"><div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">ℐ</mi><mi>m</mi></msub><mo>=</mo><mi>m</mi><mo>[</mo><mo>(</mo><msup><mi>d</mi><mn>2</mn></msup><mo>+</mo><msup><mi>L</mi><mn>2</mn></msup><mo>)</mo><mi mathvariant="normal">𝐈</mi><mo>−</mo><mi mathvariant="normal">𝛒</mi><msup><mi mathvariant="normal">𝛒</mi><mi>T</mi></msup><mo>]</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>m</mi><mrow><mo>(</mo><mtable><mtr><mtd><msup><mi>L</mi><mn>2</mn></msup></mtd><mtd><mn>0</mn></mtd><mtd><mo>−</mo><mi>d</mi><mi>L</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><msup><mi>d</mi><mn>2</mn></msup></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mo>−</mo><mi>d</mi><mi>L</mi></mtd><mtd><mn>0</mn></mtd><mtd><msup><mi>d</mi><mn>2</mn></msup></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+</div><span>(7)</span></div>
+<p>For a body centered at <i>C</i>, write each position as <i>L</i><b>e</b><sub>3</sub> plus its displacement from <i>C</i>. In the sum of <a href="#d6">(6)</a> the terms linear in the displacements vanish by the definition of the center of mass. A body of mass <i>m</i><sub>i</sub> therefore contributes its inertia at <i>C</i> plus <i>m</i><sub>i</sub><i>L</i>² on each of the first two diagonal entries.</p>
+<p>The frame consists of two thin hoops of radius <i>R</i>, each of mass <i>m</i><sub>f</sub>/2. Put <i>F</i> = <i>m</i><sub>f</sub><i>R</i>². Each hoop has moment <i>F</i>/2 about its normal. By symmetry its two diametral moments are equal, and their sum is <i>F</i>/2 by the perpendicular axis theorem. Each is therefore <i>F</i>/4.</p>
+<p>The hoops lie in the planes of axes 1 and 2, and axes 1 and 3. Adding their moments at <i>C</i> in the order of axes 1, 2, 3 gives</p>
+<div class="step" id="d8"><div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">ℐ</mi><mi>f</mi></msub><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mi mathvariant="normal">diag</mi><mo>(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>)</mo></math><math displaystyle="true"><mo>+</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mi mathvariant="normal">diag</mi><mo>(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mn>4</mn></mrow></mfrac><mi mathvariant="normal">diag</mi><mo>(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>)</mo></math></div>
+</div><span>(8)</span></div>
+<p>Thus the frame contributes <i>αF</i>, <i>γF</i>, 3<i>F</i>/4, with <i>α</i> = 1/2 and <i>γ</i> = 3/4. For the axisymmetric control we average the first two moments, giving <i>α</i> = <i>γ</i> = 5/8.</p>
+<p>Let <i>I</i><sub>⊥</sub> and <i>J</i> be the transverse and axial moments of the wheel about its center. We set aside <i>J</i> to account for the wheel’s independent rotation. Adding <a href="#d7">(7)</a>, <a href="#d8">(8)</a> and the wheel contribution gives the remaining matrix 𝒟. The term <i>ML</i>² already includes <i>mL</i>² from <a href="#d7">(7)</a>.</p>
+<div class="step" id="d9"><div>
+  <div class="line"><math displaystyle="true"><mi mathvariant="normal">𝒟</mi><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mi>A</mi></mtd><mtd><mn>0</mn></mtd><mtd><mi>D</mi></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mi>B</mi></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mi>D</mi></mtd><mtd><mn>0</mn></mtd><mtd><mi>C</mi></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+  <div class="line"><math displaystyle="true"><mi>A</mi><mo>=</mo><msub><mi>I</mi><mo>⊥</mo></msub><mo>+</mo><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mi>α</mi><mi>F</mi></math></div>
+  <div class="line"><math displaystyle="true"><mi>B</mi><mo>=</mo><msub><mi>I</mi><mo>⊥</mo></msub><mo>+</mo><mi>M</mi><msup><mi>L</mi><mn>2</mn></msup><mo>+</mo><mi>γ</mi><mi>F</mi><mo>+</mo><mi>m</mi><msup><mi>d</mi><mn>2</mn></msup></math></div>
+  <div class="line"><math displaystyle="true"><mi>C</mi><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mi>F</mi><mo>+</mo><mi>m</mi><msup><mi>d</mi><mn>2</mn></msup><mo>,</mo><mspace width=".55em"/><mi>D</mi><mo>=</mo><mo>−</mo><mi>μ</mi><mi>L</mi></math></div>
+</div><span>(9)</span></div>
+<p>Here <i>C</i> in the matrix denotes a moment of inertia. The off-diagonal entry <i>D</i> changes sign when the mass moves to the opposite side. With equal masses on both sides, <i>D</i> vanishes while the two contributions to <i>md</i>² add.</p>
+
+<h3>4. Angular momentum of the frame and wheel</h3>
+<p>Unlock the wheel. Its angular speed relative to the frame is <i>s</i>. Since the frame itself turns about the shaft at rate <i>r</i>, the absolute axial speed of the wheel is <i>Ω</i> = <i>r</i> + <i>s</i>. Its axial angular momentum is <i>h</i> = <i>JΩ</i>.</p>
+<p>The inertia matrix of the locked assembly is 𝒟 + <i>J</i><b>e</b><sub>3</sub><b>e</b><sub>3</sub><sup>T</sup>. The wheel is symmetric about the shaft, so its relative spin adds <i>Js</i><b>e</b><sub>3</sub> to the locked angular momentum. Expanding the product and using <b>e</b><sub>3</sub> · <b>ω</b> = <i>r</i>, we get</p>
+<div class="step" id="d10"><div>
+  <div class="line"><math displaystyle="true"><mi mathvariant="normal">𝐇</mi><mo>=</mo><mo>(</mo><mi mathvariant="normal">𝒟</mi><mo>+</mo><mi>J</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><msubsup><mi mathvariant="normal">𝐞</mi><mn>3</mn><mi>T</mi></msubsup><mo>)</mo><mi mathvariant="normal">𝛚</mi></math><math displaystyle="true"><mo>+</mo><mi>J</mi><mi>s</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi mathvariant="normal">𝒟</mi><mi mathvariant="normal">𝛚</mi><mo>+</mo><mi>J</mi><mi>r</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>+</mo><mi>J</mi><mi>s</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi mathvariant="normal">𝒟</mi><mi mathvariant="normal">𝛚</mi><mo>+</mo><mi>J</mi><mo>(</mo><mi>r</mi><mo>+</mo><mi>s</mi><mo>)</mo><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi mathvariant="normal">𝒟</mi><mi mathvariant="normal">𝛚</mi><mo>+</mo><mi>h</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+</div><span>(10)</span></div>
+<p>Write <b>H</b> = (<i>X</i>, <i>Y</i>, <i>Z</i>). Multiplying out <a href="#d9">(9)</a> in <a href="#d10">(10)</a> gives</p>
+<div class="step" id="d11"><div>
+  <div class="line"><math displaystyle="true"><mi>X</mi><mo>=</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>D</mi><mi>r</mi></math></div>
+  <div class="line"><math displaystyle="true"><mi>Y</mi><mo>=</mo><mi>B</mi><mi>q</mi></math></div>
+  <div class="line"><math displaystyle="true"><mi>Z</mi><mo>=</mo><mi>D</mi><mi>p</mi><mo>+</mo><mi>C</mi><mi>r</mi><mo>+</mo><mi>h</mi></math></div>
+</div><span>(11)</span></div>
+<p>To find <i>p</i>, multiply the first equation by <i>C</i> and subtract <i>D</i> times the third after moving <i>h</i> to the left. To find <i>r</i>, interchange the roles of the two equations.</p>
+<div class="step" id="d12"><div>
+  <div class="line"><math displaystyle="true"><mi>C</mi><mi>X</mi><mo>−</mo><mi>D</mi><mo>(</mo><mi>Z</mi><mo>−</mo><mi>h</mi><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>C</mi><mo>(</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>D</mi><mi>r</mi><mo>)</mo><mo>−</mo><mi>D</mi><mo>(</mo><mi>D</mi><mi>p</mi><mo>+</mo><mi>C</mi><mi>r</mi><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>(</mo><mi>A</mi><mi>C</mi><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mo>)</mo><mi>p</mi></math></div>
+</div><span>(12)</span></div>
+<div class="step" id="d13"><div>
+  <div class="line"><math displaystyle="true"><mi>A</mi><mo>(</mo><mi>Z</mi><mo>−</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>D</mi><mi>X</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>A</mi><mo>(</mo><mi>D</mi><mi>p</mi><mo>+</mo><mi>C</mi><mi>r</mi><mo>)</mo><mo>−</mo><mi>D</mi><mo>(</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>D</mi><mi>r</mi><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>(</mo><mi>A</mi><mi>C</mi><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mo>)</mo><mi>r</mi></math></div>
+</div><span>(13)</span></div>
+<p>Denote <i>AC</i> − <i>D</i>² by Δ. This determinant is positive for the mass distributions considered here. Dividing <a href="#d12">(12)</a> and <a href="#d13">(13)</a> by Δ and the middle equation of <a href="#d11">(11)</a> by <i>B</i> gives the three frame rates.</p>
+<div class="step result" id="d14"><div>
+  <div class="line"><math displaystyle="true"><mi>p</mi><mo>=</mo><mfrac><mrow><mi>C</mi><mi>X</mi><mo>−</mo><mi>D</mi><mo>(</mo><mi>Z</mi><mo>−</mo><mi>h</mi><mo>)</mo></mrow><mrow><mi>Δ</mi></mrow></mfrac><mo>,</mo><mspace width=".55em"/><mi>q</mi><mo>=</mo><mfrac><mrow><mi>Y</mi></mrow><mrow><mi>B</mi></mrow></mfrac></math></div>
+  <div class="line"><math displaystyle="true"><mi>r</mi><mo>=</mo><mfrac><mrow><mi>A</mi><mo>(</mo><mi>Z</mi><mo>−</mo><mi>h</mi><mo>)</mo><mo>−</mo><mi>D</mi><mi>X</mi></mrow><mrow><mi>Δ</mi></mrow></mfrac></math></div>
+</div><span>(14)</span></div>
+
+<h3>5. Torque in the bearings</h3>
+<p>The bearings oppose relative rotation. We assume a torque of magnitude proportional to the relative speed, with coefficient <i>β</i> ≥ 0. Take the signed torque on the frame about the shaft to be <i>τ</i>. The torque on the wheel is then −<i>τ</i>.</p>
+<div class="step" id="d15"><div>
+  <div class="line"><math displaystyle="true"><mi>s</mi><mo>=</mo><mi>Ω</mi><mo>−</mo><mi>r</mi><mo>=</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>J</mi></mrow></mfrac><mo>−</mo><mi>r</mi></math></div>
+  <div class="line"><math displaystyle="true"><mi>τ</mi><mo>=</mo><mi>β</mi><mi>s</mi></math></div>
+</div><span>(15)</span></div>
+<p>To find how <i>h</i> changes, let a prime denote a vector derivative measured in the laboratory. The shaft direction changes at the rate <b>e</b><sub>3</sub>′ = <b>ω</b> × <b>e</b><sub>3</sub>. The angular momentum of the wheel alone about <i>O</i> is</p>
+<div class="step" id="d16"><div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">𝐇</mi><mi>w</mi></msub><mo>=</mo><mo>(</mo><msub><mi>I</mi><mo>⊥</mo></msub><mo>+</mo><msub><mi>m</mi><mi>w</mi></msub><msup><mi>L</mi><mn>2</mn></msup><mo>)</mo><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>,</mo><mn>0</mn><mo>)</mo></math><math displaystyle="true"><mo>+</mo><mi>h</mi><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>′</mo><mo>=</mo><mo>(</mo><mi>q</mi><mo>,</mo><mo>−</mo><mi>p</mi><mo>,</mo><mn>0</mn><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">𝐇</mi><mi>w</mi></msub><mo>·</mo><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>′</mo></math><math displaystyle="true"><mo>=</mo><mo>(</mo><msub><mi>I</mi><mo>⊥</mo></msub><mo>+</mo><msub><mi>m</mi><mi>w</mi></msub><msup><mi>L</mi><mn>2</mn></msup><mo>)</mo><mo>(</mo><mi>p</mi><mi>q</mi><mo>−</mo><mi>q</mi><mi>p</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></div>
+</div><span>(16)</span></div>
+<p>The wheel’s weight acts through <i>C</i>, so it exerts zero torque about the shaft. Only bearing drag contributes to that component. Differentiating <i>h</i> = <b>H</b><sub>w</sub> · <b>e</b><sub>3</sub>, we obtain</p>
+<div class="step" id="d17"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>h</mi><mo>˙</mo></mover><mo>=</mo><msub><mi mathvariant="normal">𝐇</mi><mi>w</mi></msub><mo>′</mo><mo>·</mo><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>+</mo><msub><mi mathvariant="normal">𝐇</mi><mi>w</mi></msub><mo>·</mo><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>′</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><mi>τ</mi><mo>+</mo><mn>0</mn><mo>=</mo><mo>−</mo><mi>β</mi><mi>s</mi></math></div>
+</div><span>(17)</span></div>
+<p>A dot denotes differentiation with respect to time. The bearing removes power <i>τΩ</i> from the wheel’s spin and supplies <i>τr</i> to the frame. Their difference is the rate of production of heat <i>Q</i>.</p>
+<div class="step" id="d18"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mi>τ</mi><mi>Ω</mi><mo>−</mo><mi>τ</mi><mi>r</mi><mo>=</mo><mi>τ</mi><mo>(</mo><mi>Ω</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>=</mo><mi>β</mi><msup><mi>s</mi><mn>2</mn></msup></math></div>
+</div><span>(18)</span></div>
+
+<h3 id="frame-equations">6. Equations of motion in the rotating frame</h3>
+<p>We know the external torque in the laboratory. For a vector, a dot will denote the rate of change of its components in the rotating frame. A prime still denotes its derivative in the laboratory. For any vector <b>v</b> with components <i>v</i><sub>i</sub>, differentiate both the components and the unit vectors. Each axis satisfies <b>e</b><sub>i</sub>′ = <b>ω</b> × <b>e</b><sub>i</sub>.</p>
+<div class="step" id="d19"><div>
+  <div class="line"><math displaystyle="true"><mi mathvariant="normal">𝐯</mi><mo>′</mo><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mover accent="true"><mi>v</mi><mo>˙</mo></mover><mi>i</mi></msub><msub><mi mathvariant="normal">𝐞</mi><mi>i</mi></msub><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><msub><mi mathvariant="normal">𝐞</mi><mi>i</mi></msub><mo>′</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mover accent="true"><mi mathvariant="normal">𝐯</mi><mo>˙</mo></mover><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>v</mi><mi>i</mi></msub><mo>(</mo><mi mathvariant="normal">𝛚</mi><mo>×</mo><msub><mi mathvariant="normal">𝐞</mi><mi>i</mi></msub><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mover accent="true"><mi mathvariant="normal">𝐯</mi><mo>˙</mo></mover><mo>+</mo><mi mathvariant="normal">𝛚</mi><mo>×</mo><mi mathvariant="normal">𝐯</mi></math></div>
+</div><span>(19)</span></div>
+<p>The vertical is fixed in the laboratory, so <b>k</b>′ = 0. The law of angular momentum about the fixed point <i>O</i> gives <b>H</b>′ = <b>τ</b><sub>g</sub>. Substitute each relation into <a href="#d19">(19)</a> and reverse the order in the cross products.</p>
+<div class="step" id="d20"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi mathvariant="normal">𝐤</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi mathvariant="normal">𝛚</mi><mo>×</mo><mi mathvariant="normal">𝐤</mi><mo>=</mo><mi mathvariant="normal">𝐤</mi><mo>×</mo><mi mathvariant="normal">𝛚</mi></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi mathvariant="normal">𝐇</mi><mo>˙</mo></mover><mo>=</mo><msub><mi mathvariant="normal">𝛕</mi><mi>g</mi></msub><mo>−</mo><mi mathvariant="normal">𝛚</mi><mo>×</mo><mi mathvariant="normal">𝐇</mi><mo>=</mo><msub><mi mathvariant="normal">𝛕</mi><mi>g</mi></msub><mo>+</mo><mi mathvariant="normal">𝐇</mi><mo>×</mo><mi mathvariant="normal">𝛚</mi></math></div>
+</div><span>(20)</span></div>
+<p>Expanding the first cross product with <a href="#d1">(1)</a> gives</p>
+<div class="step result" id="d21"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>a</mi><mo>˙</mo></mover><mo>=</mo><mi>b</mi><mi>r</mi><mo>−</mo><mi>c</mi><mi>q</mi></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>b</mi><mo>˙</mo></mover><mo>=</mo><mi>c</mi><mi>p</mi><mo>−</mo><mi>a</mi><mi>r</mi></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>c</mi><mo>˙</mo></mover><mo>=</mo><mi>a</mi><mi>q</mi><mo>−</mo><mi>b</mi><mi>p</mi></math></div>
+</div><span>(21)</span></div>
+<p>For the second, substitute <a href="#d5">(5)</a> and expand <b>H</b> × <b>ω</b>. Append the two bearing equations <a href="#d17">(17)</a> and <a href="#d18">(18)</a>.</p>
+<div class="step result" id="d22"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>X</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub><mi>b</mi><mo>+</mo><mi>Y</mi><mi>r</mi><mo>−</mo><mi>Z</mi><mi>q</mi></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>Y</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>K</mi><mi>x</mi></msub><mi>c</mi><mo>−</mo><msub><mi>K</mi><mi>z</mi></msub><mi>a</mi><mo>+</mo><mi>Z</mi><mi>p</mi><mo>−</mo><mi>X</mi><mi>r</mi></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>Z</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><msub><mi>K</mi><mi>x</mi></msub><mi>b</mi><mo>+</mo><mi>X</mi><mi>q</mi><mo>−</mo><mi>Y</mi><mi>p</mi></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>h</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi>β</mi><mi>s</mi><mo>,</mo><mspace width=".55em"/><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mi>β</mi><msup><mi>s</mi><mn>2</mn></msup></math></div>
+</div><span>(22)</span></div>
+<p>Equations <a href="#d21">(21)</a> and <a href="#d22">(22)</a> are the eight differential equations integrated by the simulator. At each instant, <a href="#d14">(14)</a> gives <i>p</i>, <i>q</i>, <i>r</i> and <a href="#d15">(15)</a> gives <i>s</i>. No rise or precession rate has been specified.</p>
+<p>To release the frame from rest with the wheel spinning at <i>Ω</i><sub>0</sub>, put <i>p</i> = <i>q</i> = <i>r</i> = 0 in <a href="#d11">(11)</a>. In Fig. 1 the projection of the upward vertical onto the first axis is negative. The initial conditions are therefore</p>
+<div class="step" id="d23"><div>
+  <div class="line"><math displaystyle="true"><msub><mi mathvariant="normal">𝐤</mi><mn>0</mn></msub><mo>=</mo><mo>(</mo><mo>−</mo><mi mathvariant="normal">sin</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>,</mo><mn>0</mn><mo>,</mo><mi mathvariant="normal">cos</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><msub><mi>h</mi><mn>0</mn></msub><mo>=</mo><mi>J</mi><msub><mi>Ω</mi><mn>0</mn></msub><mo>,</mo><mspace width=".55em"/><msub><mi mathvariant="normal">𝐇</mi><mn>0</mn></msub><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mn>0</mn><mo>,</mo><msub><mi>h</mi><mn>0</mn></msub><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><msub><mi>Q</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math></div>
+</div><span>(23)</span></div>
+
+<h3>7. Angular acceleration of the frame</h3>
+<p>To obtain an equation for the tilt, we will need the angular accelerations. Denote the first three right-hand sides of <a href="#d22">(22)</a> by <i>F</i><sub>1</sub>, <i>F</i><sub>2</sub> and <i>F</i><sub>3</sub>. In each of them substitute for <i>X</i>, <i>Y</i>, <i>Z</i> from <a href="#d11">(11)</a> and collect like terms.</p>
+<div class="step" id="d24"><div>
+  <div class="line"><math displaystyle="true"><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub><mi>b</mi><mo>+</mo><mi>Y</mi><mi>r</mi><mo>−</mo><mi>Z</mi><mi>q</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub><mi>b</mi><mo>+</mo><mi>B</mi><mi>q</mi><mi>r</mi><mo>−</mo><mo>(</mo><mi>D</mi><mi>p</mi><mo>+</mo><mi>C</mi><mi>r</mi><mo>+</mo><mi>h</mi><mo>)</mo><mi>q</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub><mi>b</mi><mo>+</mo><mo>(</mo><mi>B</mi><mo>−</mo><mi>C</mi><mo>)</mo><mi>q</mi><mi>r</mi></math><math displaystyle="true"><mo>−</mo><mi>D</mi><mi>p</mi><mi>q</mi><mo>−</mo><mi>h</mi><mi>q</mi></math></div>
+</div><span>(24)</span></div>
+<div class="step" id="d25"><div>
+  <div class="line"><math displaystyle="true"><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><msub><mi>K</mi><mi>x</mi></msub><mi>c</mi><mo>−</mo><msub><mi>K</mi><mi>z</mi></msub><mi>a</mi><mo>+</mo><mi>Z</mi><mi>p</mi><mo>−</mo><mi>X</mi><mi>r</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><msub><mi>K</mi><mi>x</mi></msub><mi>c</mi><mo>−</mo><msub><mi>K</mi><mi>z</mi></msub><mi>a</mi><mo>+</mo><mo>(</mo><mi>D</mi><mi>p</mi><mo>+</mo><mi>C</mi><mi>r</mi><mo>+</mo><mi>h</mi><mo>)</mo><mi>p</mi></math><math displaystyle="true"><mo>−</mo><mo>(</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>D</mi><mi>r</mi><mo>)</mo><mi>r</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><msub><mi>K</mi><mi>x</mi></msub><mi>c</mi><mo>−</mo><msub><mi>K</mi><mi>z</mi></msub><mi>a</mi><mo>+</mo><mo>(</mo><mi>C</mi><mo>−</mo><mi>A</mi><mo>)</mo><mi>p</mi><mi>r</mi></math><math displaystyle="true"><mo>+</mo><mi>D</mi><mo>(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>−</mo><msup><mi>r</mi><mn>2</mn></msup><mo>)</mo><mo>+</mo><mi>h</mi><mi>p</mi></math></div>
+</div><span>(25)</span></div>
+<div class="step" id="d26"><div>
+  <div class="line"><math displaystyle="true"><msub><mi>F</mi><mn>3</mn></msub><mo>=</mo><mo>−</mo><msub><mi>K</mi><mi>x</mi></msub><mi>b</mi><mo>+</mo><mi>X</mi><mi>q</mi><mo>−</mo><mi>Y</mi><mi>p</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><msub><mi>K</mi><mi>x</mi></msub><mi>b</mi><mo>+</mo><mo>(</mo><mi>A</mi><mi>p</mi><mo>+</mo><mi>D</mi><mi>r</mi><mo>)</mo><mi>q</mi><mo>−</mo><mi>B</mi><mi>q</mi><mi>p</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><msub><mi>K</mi><mi>x</mi></msub><mi>b</mi><mo>+</mo><mo>(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo>)</mo><mi>p</mi><mi>q</mi><mo>+</mo><mi>D</mi><mi>q</mi><mi>r</mi></math></div>
+</div><span>(26)</span></div>
+<p>Now differentiate <a href="#d11">(11)</a>. The inertia coefficients remain constant in the frame. In the third equation move the derivative of <i>h</i> to the right and use <a href="#d17">(17)</a>. This is where the bearing torque on the frame appears explicitly.</p>
+<div class="step" id="d27"><div>
+  <div class="line"><math displaystyle="true"><mi>A</mi><mover accent="true"><mi>p</mi><mo>˙</mo></mover><mo>+</mo><mi>D</mi><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>F</mi><mn>1</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mi>B</mi><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>F</mi><mn>2</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mi>D</mi><mover accent="true"><mi>p</mi><mo>˙</mo></mover><mo>+</mo><mi>C</mi><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>F</mi><mn>3</mn></msub><mo>−</mo><mover accent="true"><mi>h</mi><mo>˙</mo></mover><mo>=</mo><msub><mi>F</mi><mn>3</mn></msub><mo>+</mo><mi>τ</mi></math></div>
+</div><span>(27)</span></div>
+<p>The coefficients are the same as in <a href="#d11">(11)</a>. Eliminating the unknowns as in <a href="#d12">(12)</a> and <a href="#d13">(13)</a>, we obtain</p>
+<div class="step" id="d28"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>p</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><mi>C</mi><msub><mi>F</mi><mn>1</mn></msub><mo>−</mo><mi>D</mi><mo>(</mo><msub><mi>F</mi><mn>3</mn></msub><mo>+</mo><mi>τ</mi><mo>)</mo></mrow><mrow><mi>Δ</mi></mrow></mfrac><mo>,</mo><mspace width=".55em"/><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow><mrow><mi>B</mi></mrow></mfrac></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><mi>A</mi><mo>(</mo><msub><mi>F</mi><mn>3</mn></msub><mo>+</mo><mi>τ</mi><mo>)</mo><mo>−</mo><mi>D</mi><msub><mi>F</mi><mn>1</mn></msub></mrow><mrow><mi>Δ</mi></mrow></mfrac></math></div>
+</div><span>(28)</span></div>
+
+<h3 id="tilt-equation">8. Equation of motion for the tilt</h3>
+<p>Since <i>c</i> = cos <i>θ</i>, an increase in <i>c</i> means that the shaft rises. Differentiate the last equation of <a href="#d21">(21)</a>, substitute the first two equations of <a href="#d21">(21)</a>, and expand.</p>
+<div class="step" id="d29"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>=</mo><mover accent="true"><mi>a</mi><mo>˙</mo></mover><mi>q</mi><mo>+</mo><mi>a</mi><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>b</mi><mo>˙</mo></mover><mi>p</mi><mo>−</mo><mi>b</mi><mover accent="true"><mi>p</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>(</mo><mi>b</mi><mi>r</mi><mo>−</mo><mi>c</mi><mi>q</mi><mo>)</mo><mi>q</mi><mo>+</mo><mi>a</mi><mover accent="true"><mi>q</mi><mo>˙</mo></mover></math><math displaystyle="true"><mo>−</mo><mo>(</mo><mi>c</mi><mi>p</mi><mo>−</mo><mi>a</mi><mi>r</mi><mo>)</mo><mi>p</mi><mo>−</mo><mi>b</mi><mover accent="true"><mi>p</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>b</mi><mi>r</mi><mi>q</mi><mo>−</mo><mi>c</mi><msup><mi>q</mi><mn>2</mn></msup><mo>−</mo><mi>c</mi><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><mi>a</mi><mi>r</mi><mi>p</mi></math><math displaystyle="true"><mo>+</mo><mi>a</mi><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>−</mo><mi>b</mi><mover accent="true"><mi>p</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi>r</mi><mo>(</mo><mi>a</mi><mi>p</mi><mo>+</mo><mi>b</mi><mi>q</mi><mo>)</mo><mo>−</mo><mi>c</mi><mo>(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>)</mo></math><math displaystyle="true"><mo>+</mo><mi>a</mi><mover accent="true"><mi>q</mi><mo>˙</mo></mover><mo>−</mo><mi>b</mi><mover accent="true"><mi>p</mi><mo>˙</mo></mover></math></div>
+</div><span>(29)</span></div>
+<p>Substituting the accelerations from <a href="#d28">(28)</a> into <a href="#d29">(29)</a> gives the equation for the vertical component of the shaft direction.</p>
+<div class="step result" id="d30"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>=</mo><mi>r</mi><mo>(</mo><mi>a</mi><mi>p</mi><mo>+</mo><mi>b</mi><mi>q</mi><mo>)</mo><mo>−</mo><mi>c</mi><mo>(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>)</mo></math></div>
+  <div class="line"><math displaystyle="true"><mo>+</mo><mfrac><mrow><mi>a</mi><msub><mi>F</mi><mn>2</mn></msub></mrow><mrow><mi>B</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mi>b</mi><mo>[</mo><mi>C</mi><msub><mi>F</mi><mn>1</mn></msub><mo>−</mo><mi>D</mi><mo>(</mo><msub><mi>F</mi><mn>3</mn></msub><mo>+</mo><mi>τ</mi><mo>)</mo><mo>]</mo></mrow><mrow><mi>Δ</mi></mrow></mfrac></math></div>
+</div><span>(30)</span></div>
+<p>To express the result in terms of the angle itself, differentiate <i>c</i> = cos <i>θ</i> twice.</p>
+<div class="step" id="d31"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>c</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi mathvariant="normal">sin</mi><mi>θ</mi><mspace width=".55em"/><mover accent="true"><mi>θ</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>=</mo><mo>−</mo><mi mathvariant="normal">cos</mi><mi>θ</mi><mspace width=".55em"/><msup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>2</mn></msup><mo>−</mo><mi mathvariant="normal">sin</mi><mi>θ</mi><mspace width=".55em"/><mover accent="true"><mi>θ</mi><mo>¨</mo></mover></math></div>
+</div><span>(31)</span></div>
+<p>Solving <a href="#d31">(31)</a> for the first and second derivatives of <i>θ</i> and inserting <a href="#d21">(21)</a> gives, for sin <i>θ</i> ≠ 0,</p>
+<div class="step result" id="d32"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mo>=</mo><mfrac><mrow><mi>b</mi><mi>p</mi><mo>−</mo><mi>a</mi><mi>q</mi></mrow><mrow><mi mathvariant="normal">sin</mi><mi>θ</mi></mrow></mfrac></math></div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>θ</mi><mo>¨</mo></mover><mo>=</mo><mo>−</mo><mfrac><mrow><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mo>+</mo><mi>c</mi><msup><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mn>2</mn></msup></mrow><mrow><mi mathvariant="normal">sin</mi><mi>θ</mi></mrow></mfrac></math></div>
+</div><span>(32)</span></div>
+<p>Here the second derivative of <i>c</i> is given by <a href="#d30">(30)</a>. The tilt depends on the motion of the frame and the spin of the wheel. An angle alone is insufficient to predict what happens next. At vertical alignment the division in <a href="#d32">(32)</a> fails. Equations <a href="#d21">(21)</a> and <a href="#d22">(22)</a> remain regular, so the simulator uses them throughout.</p>
+<p><strong>What happens at release?</strong> By <a href="#d23">(23)</a> the frame starts at rest, <i>a</i><sub>0</sub> = −sin <i>θ</i><sub>0</sub> and <i>b</i><sub>0</sub> = 0. Hence the first derivative of <i>c</i> vanishes. Only the term in <i>aF</i><sub>2</sub> survives in <a href="#d30">(30)</a>. Using <a href="#d25">(25)</a> and then <a href="#d32">(32)</a>,</p>
+<div class="step" id="d33"><div>
+  <div class="line"><math displaystyle="true"><msub><mrow><mo>(</mo><msub><mi>F</mi><mn>2</mn></msub><mo>)</mo></mrow><mn>0</mn></msub><mo>=</mo><msub><mi>K</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>K</mi><mi>z</mi></msub><mi mathvariant="normal">sin</mi><msub><mi>θ</mi><mn>0</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><msub><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mn>0</mn></msub><mo>=</mo><mo>−</mo><mi mathvariant="normal">sin</mi><msub><mi>θ</mi><mn>0</mn></msub><mspace width=".55em"/><mfrac><mrow><msub><mrow><mo>(</mo><msub><mi>F</mi><mn>2</mn></msub><mo>)</mo></mrow><mn>0</mn></msub></mrow><mrow><mi>B</mi></mrow></mfrac></math></div>
+  <div class="line"><math displaystyle="true"><msub><mover accent="true"><mi>θ</mi><mo>¨</mo></mover><mn>0</mn></msub><mo>=</mo><mo>−</mo><mfrac><mrow><msub><mover accent="true"><mi>c</mi><mo>¨</mo></mover><mn>0</mn></msub></mrow><mrow><mi mathvariant="normal">sin</mi><msub><mi>θ</mi><mn>0</mn></msub></mrow></mfrac></math><math displaystyle="true"><mo>=</mo><mfrac><mrow><msub><mi>K</mi><mi>x</mi></msub><mi mathvariant="normal">cos</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>+</mo><msub><mi>K</mi><mi>z</mi></msub><mi mathvariant="normal">sin</mi><msub><mi>θ</mi><mn>0</mn></msub></mrow><mrow><mi>B</mi></mrow></mfrac></math></div>
+</div><span>(33)</span></div>
+<p>For the initial position in Fig. 1 this acceleration is positive. The angle to the vertical initially increases, so the wheel center first moves <em>down</em>. The later rise in the example follows from the subsequent motion of the wheel and frame.</p>
+
+<h3>9. Energy and angular momentum</h3>
+<p>We can check the equations independently. By <a href="#d3">(3)</a> and <a href="#d4">(4)</a> the gravitational potential energy is <i>U</i> = <i>Mgz</i><sub>cm</sub> = <b>K</b> · <b>k</b>. The kinetic energy <i>T</i> is the sum of the contribution from 𝒟 and the wheel’s axial spin energy. Using <i>Ω</i> = <i>h</i>/<i>J</i>,</p>
+<div class="step" id="d34"><div>
+  <div class="line"><math displaystyle="true"><mi>T</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">𝛚</mi><mo>·</mo><mi mathvariant="normal">𝒟</mi><mi mathvariant="normal">𝛚</mi><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>J</mi><msup><mi>Ω</mi><mn>2</mn></msup></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi mathvariant="normal">𝛚</mi><mo>·</mo><mi mathvariant="normal">𝒟</mi><mi mathvariant="normal">𝛚</mi><mo>+</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>J</mi></mrow></mfrac></math></div>
+</div><span>(34)</span></div>
+<p>Differentiate <a href="#d34">(34)</a>. The matrix 𝒟 is constant and symmetric. Use the derivative of <a href="#d10">(10)</a> to replace the product of 𝒟 and the frame’s angular acceleration.</p>
+<div class="step" id="d35"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mo>=</mo><mi mathvariant="normal">𝛚</mi><mo>·</mo><mi mathvariant="normal">𝒟</mi><mover accent="true"><mi mathvariant="normal">𝛚</mi><mo>˙</mo></mover><mo>+</mo><mi>Ω</mi><mover accent="true"><mi>h</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi mathvariant="normal">𝛚</mi><mo>·</mo><mo>(</mo><mover accent="true"><mi mathvariant="normal">𝐇</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>h</mi><mo>˙</mo></mover><msub><mi mathvariant="normal">𝐞</mi><mn>3</mn></msub><mo>)</mo><mo>+</mo><mi>Ω</mi><mover accent="true"><mi>h</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mi mathvariant="normal">𝛚</mi><mo>·</mo><mover accent="true"><mi mathvariant="normal">𝐇</mi><mo>˙</mo></mover><mo>+</mo><mo>(</mo><mi>Ω</mi><mo>−</mo><mi>r</mi><mo>)</mo><mover accent="true"><mi>h</mi><mo>˙</mo></mover></math></div>
+</div><span>(35)</span></div>
+<p>Substitute <a href="#d20">(20)</a> and <a href="#d17">(17)</a>. The term <b>ω</b> · (<b>H</b> × <b>ω</b>) is zero. By the cyclic property of the scalar triple product and <a href="#d18">(18)</a>,</p>
+<div class="step" id="d36"><div>
+  <div class="line"><math displaystyle="true"><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi mathvariant="normal">𝛚</mi><mo>·</mo><mo>(</mo><mi mathvariant="normal">𝐊</mi><mo>×</mo><mi mathvariant="normal">𝐤</mi><mo>)</mo><mo>−</mo><mi>β</mi><msup><mi>s</mi><mn>2</mn></msup></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><mi mathvariant="normal">𝐊</mi><mo>·</mo><mo>(</mo><mi mathvariant="normal">𝐤</mi><mo>×</mo><mi mathvariant="normal">𝛚</mi><mo>)</mo><mo>−</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><mi mathvariant="normal">𝐊</mi><mo>·</mo><mover accent="true"><mi mathvariant="normal">𝐤</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mover accent="true"><mi>U</mi><mo>˙</mo></mover><mo>−</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover></math></div>
+</div><span>(36)</span></div>
+<p>Integrating from release gives the energy balance. Projecting the laboratory torque onto the fixed vertical gives the second check.</p>
+<div class="step" id="d37"><div>
+  <div class="line"><math displaystyle="true"><mi>Δ</mi><mi>T</mi><mo>+</mo><mi>Δ</mi><mi>U</mi><mo>+</mo><mi>Q</mi><mo>=</mo><mn>0</mn></math></div>
+  <div class="line"><math displaystyle="true"><mfrac><mrow><mi>d</mi></mrow><mrow><mi mathvariant="normal">dt</mi></mrow></mfrac><mo>(</mo><mi mathvariant="normal">𝐇</mi><mo>·</mo><mi mathvariant="normal">𝐤</mi><mo>)</mo><mo>=</mo><msub><mi mathvariant="normal">𝛕</mi><mi>g</mi></msub><mo>·</mo><mi mathvariant="normal">𝐤</mi></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>−</mo><mo>(</mo><mi mathvariant="normal">𝐊</mi><mo>×</mo><mi mathvariant="normal">𝐤</mi><mo>)</mo><mo>·</mo><mi mathvariant="normal">𝐤</mi><mo>=</mo><mn>0</mn></math></div>
+</div><span>(37)</span></div>
+<p>Here Δ before a quantity denotes its change since release. The <a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html#eq10">one-page theory</a> uses the energy balance to find the height gained by the wheel center.</p>
+
+<h3 id="symmetric-case">10. Can bearing drag alone raise a symmetric gyroscope?</h3>
+<p>Consider the axisymmetric frame with its center of mass on the shaft. Then <i>A</i> = <i>B</i>, <i>D</i> = 0 and <i>K</i><sub>x</sub> = 0. All three terms in <a href="#d26">(26)</a> vanish, so <i>Z</i> is constant. By <a href="#d11">(11)</a>, <i>Z</i> = <i>Cr</i> + <i>h</i>. The energy associated with the two axial rotations is</p>
+<div class="step" id="d38"><div>
+  <div class="line"><math displaystyle="true"><msub><mi>T</mi><mrow><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mi>C</mi><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>J</mi></mrow></mfrac></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mfrac><mrow><mo>(</mo><mi>Z</mi><mo>−</mo><mi>h</mi><msup><mo>)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>C</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><msup><mi>h</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>J</mi></mrow></mfrac></math></div>
+</div><span>(38)</span></div>
+<p>Differentiate <a href="#d38">(38)</a> with <i>Z</i> constant. Substitution of <a href="#d15">(15)</a>, <a href="#d17">(17)</a> and <a href="#d18">(18)</a> gives</p>
+<div class="step" id="d39"><div>
+  <div class="line"><math displaystyle="true"><msub><mover accent="true"><mi>T</mi><mo>˙</mo></mover><mi>s</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>Z</mi><mo>−</mo><mi>h</mi></mrow><mrow><mi>C</mi></mrow></mfrac><mover accent="true"><mi>h</mi><mo>˙</mo></mover><mo>+</mo><mfrac><mrow><mi>h</mi></mrow><mrow><mi>J</mi></mrow></mfrac><mover accent="true"><mi>h</mi><mo>˙</mo></mover></math></div>
+  <div class="line"><math displaystyle="true"><mo>=</mo><mo>(</mo><mi>Ω</mi><mo>−</mo><mi>r</mi><mo>)</mo><mover accent="true"><mi>h</mi><mo>˙</mo></mover><mo>=</mo><mo>−</mo><mi>β</mi><msup><mi>s</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mover accent="true"><mi>Q</mi><mo>˙</mo></mover></math></div>
+</div><span>(39)</span></div>
+<p>Subtract <a href="#d39">(39)</a> from <a href="#d36">(36)</a>. The remaining kinetic energy and the gravitational potential energy have a constant sum. At release <i>p</i> = <i>q</i> = 0, so</p>
+<div class="step" id="d40"><div>
+  <div class="line"><math displaystyle="true"><mfrac><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mo>(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>)</mo><mo>+</mo><msub><mi>K</mi><mi>z</mi></msub><mi>c</mi><mo>=</mo><msub><mi>K</mi><mi>z</mi></msub><mi mathvariant="normal">cos</mi><msub><mi>θ</mi><mn>0</mn></msub></math></div>
+  <div class="line"><math displaystyle="true"><mi>c</mi><mo>=</mo><mi mathvariant="normal">cos</mi><msub><mi>θ</mi><mn>0</mn></msub><mo>−</mo><mfrac><mrow><mi>A</mi></mrow><mrow><mn>2</mn><msub><mi>K</mi><mi>z</mi></msub></mrow></mfrac><mo>(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>)</mo></math></div>
+</div><span>(40)</span></div>
+<p>Both <i>A</i> and <i>K</i><sub>z</sub> are positive. Since <i>z</i> = <i>Lc</i>, the wheel center can never rise above its release height in this case.</p>
+<div class="step result" id="d41"><div>
+  <div class="line"><math displaystyle="true"><mi>z</mi><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi>L</mi><mi>A</mi></mrow><mrow><mn>2</mn><msub><mi>K</mi><mi>z</mi></msub></mrow></mfrac><mo>(</mo><msup><mi>p</mi><mn>2</mn></msup><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><mo>)</mo><mo>≤</mo><mn>0</mn></math></div>
+</div><span>(41)</span></div>
+<p>The two-hoop frame already has unequal transverse moments. Adding a mass on one side also gives nonzero <i>K</i><sub>x</sub> and <i>D</i>. Equation <a href="#d26">(26)</a> then allows <i>Z</i> to change, so the argument leading to <a href="#d41">(41)</a> no longer applies. Whether the shaft rises, and by how much, follows from <a href="#d21">(21)</a> and <a href="#d22">(22)</a> for the chosen initial conditions.</p>
+<footer>
+<p>For the rigid-body equations and gyroscopic motion, see MIT OpenCourseWare, <a href="https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/3f7bef60a5ca8288a61a5b1d5a9b6fe7_MIT16_07F09_Lec27.pdf">Three-dimensional rigid body dynamics</a> and <a href="https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/99f271d601bb3d9d04e8b8ce0c73cb7a_MIT16_07F09_Lec30.pdf">Tops and gyroscopes</a>.</p>
+<nav class="jump" aria-label="Return links"><a href="#simulation">Back to the simulator ↑</a><a href="#equations">Live equations ↑</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/fixed-pivot.js">Equations in the code</a></nav>
+</footer>
+</article>

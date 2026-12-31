@@ -5,6 +5,7 @@
 <title>Rise of a gyroscope on a fixed pivot | Theory</title>
 <meta name="description" content="A worked derivation of the rise of a gyroscope with a mass on its frame. From torque and bearing heat to the change in height.">
 <meta name="theme-color" content="#e5dbda">
+<link rel="stylesheet" href="fonts/crimson.css">
 <style>
 /* Colors from victorslupic.me */
 :root{--paper:#fbf8f8;--ink:#332b2a;--muted:#58504f;--nav:#e5dbda;--wash:#f2eae9;--red:#671a10}
@@ -13,9 +14,9 @@ a{color:var(--muted);text-underline-offset:4px}
 a:hover{color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:20px/1.49 "Times New Roman",Times,serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:20px/1.49 var(--text)}
 main{max-width:916px;margin:0 auto;padding:0 clamp(22px,6.8vw,82px) 30px}
-nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 14px/1.5 system-ui,sans-serif}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 18px/1.45 var(--text)}
 nav,h1{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
 nav{--band:var(--nav);padding:18px 0}
 nav span{display:flex;gap:22px}
@@ -25,7 +26,7 @@ p{margin:.28em 0;text-indent:2em;text-align:justify;hyphens:manual}
 sub,sup{line-height:0;font-size:70%}
 figure{margin:18px auto 16px}
 .views{display:flex;align-items:center;justify-content:center;gap:15px}
-svg{display:block;width:45%;height:auto;font:italic 18px "Times New Roman",Times,serif}
+svg{display:block;width:45%;height:auto;font:italic 19px var(--text)}
 figcaption{text-align:center;font-size:.88em;margin-top:6px;line-height:1.35;text-wrap:balance}
 .eq{display:grid;grid-template-columns:2em minmax(0,1fr) 2em;align-items:center;text-align:center;margin:10px 0;scroll-margin-top:2em}
 .eq>div{grid-column:2;display:grid;gap:6px;justify-items:center}
@@ -38,6 +39,7 @@ p a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--nav);padding-top:16px;margin-top:30px}
 @media(max-width:740px){main{margin:0;border:0;padding:0 clamp(14px,4.4vw,25px) 22px}body{font-size:18px}nav,footer{font-size:13px}nav span{gap:12px}h1{margin:0 0 21px;padding:18px 0}nav{padding:14px 0}p{text-align:left;text-indent:1.25em}.views{gap:0}svg{width:50%}.eq{grid-template-columns:minmax(0,1fr) 1.65em}.eq>div{grid-column:1}math{font-size:clamp(15px,4.75vw,20px)}.seq{gap:.42em .92em}}
 @media(max-width:540px){.views{flex-direction:column;gap:8px}svg{width:min(90%,290px)}figcaption{font-size:.92em}}
+@media(max-width:740px){nav,footer{font-size:15px}nav span{flex-wrap:wrap}}
 @page{size:A4;margin:13mm 16mm}
 @media print{body{font-size:11pt;line-height:1.2;background:white;color:black}main{max-width:none;padding:0;border:0;margin:0}nav,footer{display:none}h1{background:var(--nav);box-shadow:none;clip-path:none;color:var(--ink);font-size:16pt;margin:0 0 12pt;padding:5pt;print-color-adjust:exact}h2{margin:7pt 0 3pt}p{margin:2pt 0;text-align:justify}figure{margin:5pt 0}.views{flex-direction:row}svg{width:31%}.eq{margin:4pt 0;grid-template-columns:2em 1fr 2em}.eq>div{grid-column:2;gap:2pt}math{font-size:12pt}.eq:target{background:none}}
 </style></head>
@@ -152,5 +154,5 @@ footer{border-top:1px solid var(--nav);padding-top:16px;margin-top:30px}
 <div class="seq"><math display="block"><mi>M</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mi>W</mi><mo>−</mo><mi>K</mi><mo>−</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>u</mi><mo>,</mo></math><math display="block"><mi mathvariant="normal">Δ</mi><mi>z</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>−</mo><mi>K</mi><mo>−</mo><mi>m</mi><mi>g</mi><mi mathvariant="normal">Δ</mi><mi>u</mi></mrow><mrow><mi>M</mi><mi>g</mi></mrow></mfrac><mo>.</mo></math></div>
 </div><span>(10)</span></div>
 <p>For an initial tilt <i>θ</i><sub>0</sub>, <a href="#eq1">(1)</a> gives Δ<i>z</i> = <i>L</i>(cos <i>θ</i> − cos <i>θ</i><sub>0</sub>). By <a href="#eq10">(10)</a> the axle is above its release position if and only if <b><i>W</i> &gt; <i>K</i> + <i>mg</i> Δ<i>u</i></b>. For the center of mass, <i>Mg</i> Δ<i>z</i><sub>cm</sub> = Δ<i>U</i> = <i>W</i> − <i>K</i>. If <i>ω</i> remains zero, <a href="#eq9">(9)</a> gives <i>W</i> = 0. Since <i>K</i> ≥ 0, the center of mass cannot rise.</p>
-<footer><a href="./#equations">Check the derivation in the simulator</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/fixed-pivot.js">Equations in the code</a></footer>
+<footer><a href="./#derivation">Full derivation of the equations of motion</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/fixed-pivot.js">Equations in the code</a></footer>
 </main></body></html>

@@ -7,6 +7,20 @@ assert(!html.includes('/* SOLVER */'));
 const guide=fs.readFileSync(path.join(__dirname,'why.html'),'utf8');
 assert(html.includes('fixed-pivot-gyroscope/why.html'));
 assert(guide.includes('href="why.pdf"') && guide.includes('href="./#equations"'));
+// The full derivation is available even offline, at the end of the simulator.
+assert(guide.includes('href="./#derivation"') && html.includes('href="#derivation"'));
+assert(html.indexOf('<article id="derivation"') > html.indexOf('id="equations"'));
+assert(!html.includes('<!-- DERIVATION -->') && !html.includes('<!-- AXES -->'));
+assert.match(html, /\.equation-list\s*\{[^}]*flex-direction:\s*column/);
+assert(!html.includes('eqgrid'));
+assert(html.includes('class="axes"') && html.includes('Crimson Pro'));
+assert.equal((html.match(/data:font\/woff2;base64,/g)||[]).length,2);
+const anchors=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(anchors).size,anchors.length,'Duplicate HTML IDs');
+for(const [,target] of html.matchAll(/href="#([^"]+)"/g))
+  assert(anchors.includes(target),'Broken internal link to '+target);
+const steps=[...html.matchAll(/class="step(?: result)?" id="d(\d+)"[\s\S]*?<span>\((\d+)\)<\/span>/g)];
+assert.deepEqual(steps.map(([,id,num])=>[+id,+num]),Array.from({length:41},(_,i)=>[i+1,i+1]));
 // The lab numbers its figure and equations. No measured or simulated values.
 const prose=guide.split('<body>')[1]
   .replace(/<math\b[^>]*>[\s\S]*?<\/math>/g,'').replace(/<[^>]+>/g,'')

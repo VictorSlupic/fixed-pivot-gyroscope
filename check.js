@@ -50,6 +50,44 @@ close(dy[5], -9.81*arm*b, 1e-13, 'Axial gravity torque');
 close(dy[6], -loaded.beta*w, 1e-13, 'Rotor torque');
 close(dy[7], loaded.beta*w*w, 1e-12, 'Dissipation rate');
 
+// Start with known nonzero frame rates and form H by forward multiplication.
+// Check the velocity form of Euler's equations against the momentum solver.
+for (const gyro of [m, model({...loaded, split:true}), model({...loaded, cage:false, offset:0})]) {
+  const {A,B,C,D,J,Kx,Kz,beta} = gyro;
+  const y=gyro.init.slice(), [a,b,c]=y, h=y[6], p=1.7, q=-2.3, r=8.4;
+  y.set([A*p+D*r, B*q, D*p+C*r+h],3);
+  gyro.rhs(y,dy);
+  const F1=Kz*b+(B-C)*q*r-D*p*q-h*q;
+  const F2=Kx*c-Kz*a+(C-A)*p*r+D*(p*p-r*r)+h*p;
+  const F3=-Kx*b+(A-B)*p*q+D*q*r;
+  const torque=beta*(h/J-r), det=A*C-D*D;
+  const dp=(C*F1-D*(F3+torque))/det, dq=F2/B, dr=(A*(F3+torque)-D*F1)/det;
+  close(A*dp+D*dr, dy[3], 1e-13, 'Transverse momentum rate 1');
+  close(B*dq, dy[4], 1e-13, 'Transverse momentum rate 2');
+  close(D*dp+C*dr+dy[6], dy[5], 1e-13, 'Axial momentum rate');
+
+  // Differentiate the angular representation of k and check the tilt
+  // independently by a centered difference of the displayed angle.
+  const s=Math.hypot(a,b), tiltRate=(b*p-a*q)/s, precession=(a*p+b*q)/(s*s);
+  const rollRate=r-c*precession;
+  close(a*c*tiltRate/s+b*rollRate, dy[0], 1e-12, 'Vertical component rate 1');
+  close(b*c*tiltRate/s-a*rollRate, dy[1], 1e-12, 'Vertical component rate 2');
+  close(-s*tiltRate, dy[2], 1e-12, 'Vertical component rate 3');
+  const tilt=t=>gyro.observe(y.map((v,i)=>v+t*dy[i])).tilt_deg*rad;
+  const dt=1e-6;
+  close((tilt(dt)-tilt(-dt))/(2*dt), tiltRate, 1e-8, 'Tilt rate');
+  // Equations (30) and (32) give the second derivative of tilt. Compare it
+  // to the directional derivative of the tilt rate along the solver's flow.
+  const ddc=r*(a*p+b*q)-c*(p*p+q*q)+a*dq-b*dp;
+  const tiltAcceleration=-(ddc+c*tiltRate**2)/s;
+  const rate=t=>{
+    const state=y.map((v,i)=>v+t*dy[i]), out=new Float64Array(8);
+    gyro.rhs(state,out);
+    return -out[2]/Math.hypot(state[0],state[1]);
+  };
+  close((rate(dt)-rate(-dt))/(2*dt),tiltAcceleration,1e-6,'Tilt acceleration');
+}
+
 for (const run of [free, braked, steady, integrate(loaded)]) {
   const start = run.series[0];
   let heat = 0;

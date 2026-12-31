@@ -1,0 +1,17 @@
+/* Crimson Pro, SIL Open Font License 1.1. See OFL.txt in this directory. */
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("CrimsonPro.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("CrimsonPro-Italic.woff2") format("woff2");
+}
+:root { --text: "Crimson Pro", Georgia, "Times New Roman", serif; }
+h1, h2, h3, h4, strong, b { font-weight: 600; }

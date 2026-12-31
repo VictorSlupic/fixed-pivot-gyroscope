@@ -1,6 +1,6 @@
 # Can a gyroscope rise on a fixed pivot?
 
-[Read the worked derivation](https://victorslupic.github.io/fixed-pivot-gyroscope/why.html) · [One-page PDF](https://victorslupic.github.io/fixed-pivot-gyroscope/why.pdf)
+[Full derivation of the equations of motion](https://victorslupic.github.io/fixed-pivot-gyroscope/#derivation) · [Theory of the rise](https://victorslupic.github.io/fixed-pivot-gyroscope/why.html) · [One-page PDF](https://victorslupic.github.io/fixed-pivot-gyroscope/why.pdf)
 
 [Run the interactive simulation](https://victorslupic.github.io/fixed-pivot-gyroscope/) · [Explore the live equations](https://victorslupic.github.io/fixed-pivot-gyroscope/#equations) · [Inspect the solver](fixed-pivot.js) · [Compare the data](summary.csv)
 
@@ -31,7 +31,7 @@ node build.js
 node test-app.js
 ```
 
-The first command checks the equations against analytic controls. The second runs the comparison, time-step convergence tests and parameter sweeps. The third embeds the solver in the template `view.html` to generate `index.html` and an identical offline copy, `Gyroscope.html`. The last checks the bundled logic with stand-in controls.
+The first command checks the equations against analytic controls. The second runs the comparison, time-step convergence tests and parameter sweeps. The third embeds the solver, the derivation in `derivation.html`, the diagram in `axes.html` and the [Crimson Pro fonts](fonts/OFL.txt) in the template `view.html` to generate `index.html` and an identical offline copy, `Gyroscope.html`. The last checks the bundled logic with stand-in controls.
 
 ## Connecting the theory to the simulation
 

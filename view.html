@@ -10,6 +10,7 @@
 <meta property="og:image:alt" content="Plot of simulated gyroscope tilt with a centered weight and a rim weight.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e5dbda">
+<link rel="stylesheet" href="fonts/crimson.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23671a10'/%3E%3Cg transform='rotate(32 16 16)' stroke='white' stroke-width='2' fill='none'%3E%3Cpath d='M16 3V29'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='5'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* Colors from victorslupic.me */
@@ -18,63 +19,98 @@
 a{color:var(--muted);text-underline-offset:4px}
 a:hover{color:var(--red)}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1070px;margin:auto;padding:0 20px 28px}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:6px 0 7px}h2{font-size:16px;margin:0 0 4px}p{margin:6px 0 14px}small,.sub{color:var(--muted)}small,.sub{font-size:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--text);font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:0 20px 28px}h1{font-size:clamp(29px,3.8vw,40px);line-height:1.15;letter-spacing:-.015em;margin:6px 0 7px}h2{font-size:21px;margin:0 0 4px}p{margin:6px 0 14px}small,.sub{color:var(--muted)}small,.sub{font-size:16px}
 .mast,.links{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
 .mast{--band:var(--red);color:var(--paper);padding:19px 0 21px;text-wrap:balance}
 .mast p{color:var(--wash);margin:0}
 header .links{--band:var(--nav);padding:10px 0;gap:10px 24px}
 .links strong{color:var(--ink)}
 .links button{margin-left:auto;background:var(--paper)}
-.kicker{color:var(--nav);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.kicker{color:var(--nav);font-size:15px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
 .row,.keys{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .panel{background:var(--paper);border:1px solid var(--nav);border-radius:16px;margin:14px 0;padding:18px}
 .controls{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:14px;margin-bottom:16px}
-label{color:var(--muted);font-size:13px;font-weight:600;display:block}
+label{color:var(--muted);font-size:16px;font-weight:600;display:block}
 button,select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid #a0928f;border-radius:8px;padding:9px 10px;cursor:pointer;min-height:40px}
-select{display:block;width:100%;margin-top:5px;font-weight:500;font-size:14px}button:hover,select:hover{border-color:var(--red);background:var(--wash)}
+select{display:block;width:100%;margin-top:5px;font-weight:500;font-size:17px}button:hover,select:hover{border-color:var(--red);background:var(--wash)}
 #play:hover{background:#49120c}#play{color:var(--paper);background:var(--red);border-color:var(--red);width:115px;font-weight:600}
-.view{display:grid;grid-template-columns:minmax(265px, .87fr) minmax(0,1.8fr);gap:20px;align-items:center}.diagram{background:var(--wash);border-radius:11px;padding:12px;text-align:center}.diagram svg{width:100%;display:block;max-height:250px;overflow:visible}
-canvas{display:block;width:100%;height:258px;touch-action:pan-y;cursor:crosshair}
-.keys{justify-content:flex-start;font-size:12px;margin-top:3px;gap:5px 16px}.keys span:before{content:'';display:inline-block;width:17px;border-top:3px solid var(--red);vertical-align:middle;margin-right:5px}.keys .dry:before{border-color:#99531e;border-top-style:dashed}.keys .bare:before{border-color:#756965;border-top-style:dotted}
-.now{color:var(--red);font-size:22px;font-weight:700;letter-spacing:-.03em}.row{justify-content:flex-start}.playback{border-top:1px solid var(--nav);margin-top:18px;padding-top:14px}input[type=range]{accent-color:var(--red);flex:1;min-width:100px;cursor:pointer}output{min-width:68px}#speed{width:auto;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{background:var(--wash);border-radius:8px;padding:10px 12px}.stat strong{font-size:20px;display:block;letter-spacing:-.03em}#outcome{font-size:16px;font-weight:600;color:var(--red);margin:14px 0 0}
-summary{font-weight:650;cursor:pointer}details p{max-width:88ch}code{overflow-wrap:anywhere}#audit{color:var(--muted);font-size:13px}
-#equations{scroll-margin-top:12px;padding:clamp(14px,3vw,30px)}
-#equations h2{font-size:clamp(22px,3vw,27px);letter-spacing:-.03em}
-#equations h3{font-size:16px;margin:0 0 7px}
-#equations p{max-width:82ch}
+.view{display:flex;flex-direction:column;gap:14px}.view>div{min-width:0}.diagram{background:var(--wash);border-radius:11px;padding:12px;text-align:center}.diagram svg{width:100%;display:block;max-height:202px;overflow:visible}
+canvas{display:block;width:100%;height:240px;touch-action:pan-y;cursor:crosshair}
+.keys{justify-content:flex-start;font-size:15px;margin-top:3px;gap:5px 16px}.keys span:before{content:'';display:inline-block;width:17px;border-top:3px solid var(--red);vertical-align:middle;margin-right:5px}.keys .dry:before{border-color:#99531e;border-top-style:dashed}.keys .bare:before{border-color:#756965;border-top-style:dotted}
+.now{color:var(--red);font-size:22px;font-weight:600;letter-spacing:-.03em}.row{justify-content:flex-start}.playback{border-top:1px solid var(--nav);margin-top:18px;padding-top:14px}input[type=range]{accent-color:var(--red);flex:1;min-width:100px;cursor:pointer}output{min-width:68px}#speed{width:auto;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.stat{background:var(--wash);border-radius:8px;padding:10px 12px}.stat strong{font-size:22px;display:block;letter-spacing:-.03em}#outcome{font-size:19px;font-weight:600;color:var(--red);margin:14px 0 0}
+summary{font-weight:600;cursor:pointer}details p{max-width:88ch}code{overflow-wrap:anywhere}#audit{color:var(--muted);font-size:16px}
+#equations,#derivation{scroll-margin-top:12px;padding:clamp(14px,4vw,36px) max(14px,calc((100% - 760px)/2))}
+#equations h2,#derivation h2{font-size:clamp(27px,3.5vw,34px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.equation-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin:12px 0 18px}
+#equations h3{font-size:22px;color:var(--red);margin:0 0 7px}
+#equations p{margin:8px 0 14px}
 #equations summary{padding:10px 0}
 .eqHead{justify-content:space-between}
 .eqCase{font-weight:600;color:var(--red)}
 .scrub{background:var(--wash);border-radius:10px;padding:10px 12px;margin:14px 0}
-.scrub output{font-weight:650;min-width:88px;text-align:right}
-.eqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px;margin:20px 0 0}
-.eqgrid>div,#equations details{border-top:1px solid var(--nav);padding-top:14px}
-.eqgrid p{font-size:14px;color:var(--muted);margin:5px 0 12px}
+.scrub output{font-weight:600;min-width:88px;text-align:right}
+.equation-list{display:flex;flex-direction:column;gap:18px;margin:20px 0}
+.equation-list>div,#equations details{border-top:1px solid var(--nav);padding-top:14px}
+.equation-list p{font-size:17px;color:var(--muted);margin:5px 0 12px}
 .math{font:20px/1.6 'Cambria Math',Cambria,'Times New Roman',serif;color:var(--ink)}
 .math b,.vec{font-style:italic;font-weight:bold}
 .math sub,.math sup{font-size:70%;line-height:0}
-.reading{display:block;color:var(--red);font-weight:600;font-size:14px;padding:4px 0 8px;overflow-wrap:anywhere}
+.reading{display:block;color:var(--red);font-weight:500;font-size:18px;padding:4px 0 8px;overflow-wrap:anywhere}
 .matrixline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:12px 0}
 .matrix{display:inline-grid;grid-template-columns:repeat(3,auto);gap:3px 14px;padding:4px 10px;border-inline:2px solid var(--muted);border-radius:10px;text-align:center;line-height:1.35}
 #values{color:var(--red);font-size:15px}
-#equations .defs{font-size:14px;margin-bottom:12px;color:var(--muted)}
-@media(max-width:780px){.eqgrid{grid-template-columns:minmax(0,1fr);gap:14px}.scrub input{flex:1 0 100%;order:-1;width:100%}.scrub output{margin-left:auto}.math{font-size:18px}.matrix{gap:4px 9px}.scrub{padding:10px 5px}.scrub button{padding:6px 8px}.scrub output{min-width:0;font-size:13px}}
-@media(max-width:720px){.controls,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.view{grid-template-columns:minmax(0,1fr)}main{padding:0 10px 18px}.panel{padding:12px}.diagram svg{max-height:185px}canvas{height:217px}.playback input{flex:1 0 100%;order:-1;width:100%}.row{gap:7px}.stat strong{font-size:17px}button{font-size:13px}#play{width:auto}.controls{gap:10px}select{font-size:13px}header .links{gap:8px 14px;font-size:14px}.mast{padding:16px 0}}
-@media(max-width:470px){
-  header .links{justify-content:space-between;gap:6px;font-size:13px}
-  .links button{margin:0;padding:7px 9px}
-  .links .long{display:none}
-  .kicker{font-size:10px;letter-spacing:.08em}
+#equations .defs{font-size:17px;margin-bottom:12px;color:var(--muted)}
+@media(max-width:780px){.scrub input{flex:1 0 100%;order:-1;width:100%}.scrub output{margin-left:auto}.math{font-size:18px}.matrix{gap:4px 9px}.scrub{padding:10px 5px}.scrub button{padding:6px 8px}.scrub output{min-width:0;font-size:16px}}
+@media(max-width:720px){.controls,.stats{display:flex;flex-direction:column;gap:6px}
+  .controls label,.stat{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .controls select{width:53%;margin:0}.stat{padding:5px 10px}
+  main{padding:0 10px 18px}.panel{padding:12px}.diagram svg{max-height:185px}canvas{height:217px}.playback input{flex:1 0 100%;order:-1;width:100%}.row{gap:7px}.stat strong{font-size:17px}button{font-size:16px}#play{width:auto}select{font-size:16px}header .links{gap:8px 14px;font-size:17px}.mast{padding:16px 0}}
+@media(max-width:520px){
+  .controls label:first-child{display:block}
+  .controls label:first-child select{width:100%;margin:4px 0}
+  .controls select{width:39%}
+  .controls label{font-size:15px}
 }
+@media(max-width:470px){
+  header .links{justify-content:space-between;gap:6px;font-size:clamp(14px,4.2vw,16px)}
+  .links button{margin:0;padding:6px 7px;font-size:inherit}
+  .links .long{display:none}
+  .kicker{font-size:12px;letter-spacing:.08em}
+}
+/* A continuous reading column for the derivation. */
+#derivation{font-size:clamp(18px,2.1vw,20px);line-height:1.49}
+#derivation h2{margin-bottom:16px}
+#derivation h3{font-size:1.2em;line-height:1.25;color:var(--red);margin:1.4em 0 .45em;scroll-margin-top:1em;text-wrap:balance}
+#derivation p{margin:.5em 0}
+#derivation .axes{margin:1em 0}
+.axes svg{width:100%;max-width:500px;display:block;margin:auto;height:auto}
+.axes figcaption{font-size:.9em;text-align:center;text-wrap:balance;color:var(--muted);max-width:60ch;margin:.4em auto}
+#derivation sub,#derivation sup{font-size:.7em;line-height:0}
+#derivation a,.equation-links a{color:var(--red);text-decoration-thickness:1px}
+#derivation a:hover,.equation-links a:hover{text-decoration-thickness:2px}
+#derivation .jump{font-size:.92em;display:flex;flex-wrap:wrap;gap:5px 22px;margin-top:12px}
+#derivation footer{border-top:1px solid var(--nav);margin-top:1.5em;padding-top:.45em;font-size:.88em;color:var(--muted)}
+.step{display:flex;align-items:center;gap:.45em;margin:.8em 0;scroll-margin-top:25vh;break-inside:avoid}
+.step:target,.step.result{background:var(--wash);box-shadow:0 0 0 6px var(--wash);border-radius:3px}
+.step.result{margin:1.1em 0;padding:.28em 0}
+.step:target{outline:1px solid var(--red);outline-offset:6px}
+.step>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:.42em}
+.step>span{font-size:.9em;color:var(--muted);min-width:1.9em;text-align:right}
+.step .line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35em .28em}
+.step math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:clamp(16px,4.65vw,22px)}
+.step mover>mo{font-weight:bold}
+@media(min-width:740px){.step{padding-left:2.2em}.step.result{padding-left:2.2em}}
+@media(max-width:480px){.step{gap:.15em}.step>span{font-size:.8em}.step math{font-size:clamp(14px,4.5vw,20px)}.math{font-size:clamp(16px,4.7vw,18px)}}
+@media print{.step,#derivation .axes{break-inside:avoid}#derivation{break-before:page;border:0;padding:0;font-size:12pt}.step math{font-size:13pt}#derivation .jump{display:none}}
 </style></head>
 <body><main>
 <header>
-<nav class="row links" aria-label="Simulation links"><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html"><strong>Theory<span class="long"> and derivation</span></strong></a><a href="#equations">Equations</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope">Source code</a><button id="reset" aria-label="Reset inputs">Reset<span class="long"> inputs</span></button></nav>
+<nav class="row links" aria-label="Simulation links"><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html"><strong>Theory<span class="long"> of the rise</span></strong></a><a href="#equations">Equations</a><a href="#derivation">Derivation</a><a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope">Source<span class="long"> code</span></a><button id="reset" aria-label="Reset inputs">Reset<span class="long"> inputs</span></button></nav>
 <div class="mast"><div class="kicker">Rigid body mechanics &nbsp; / &nbsp; numerical experiment</div>
 <h1>Can a gyroscope rise on a fixed pivot?</h1>
-<p>Gravity, a spinning wheel and a freely turning frame. The support supplies no torque.</p></div>
+<p>Gravity, a spinning wheel and a freely turning frame. The support supplies no torque about the pivot.</p></div>
 </header>
 <noscript>Enable JavaScript to run the simulation, or <a href="https://github.com/VictorSlupic/fixed-pivot-gyroscope/blob/main/Gyroscope.png">view the comparison plot</a>.</noscript>
 <section class="panel" id="simulation">
@@ -108,7 +144,7 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}code{overflow-wr
 <circle id="massB" cy="-90" r="6" fill="#e5a84e" stroke="#703b15" stroke-width="1.5"/>
 <g id="com"><circle r="6" fill="#fff" stroke="#332b2a"/><path d="M0 -5V5M-5 0H5" stroke="#332b2a" stroke-width="2"/></g>
 </g><circle r="7" fill="#332b2a" stroke="#fff" stroke-width="2"/>
-<text x="-14" y="12" font-size="12" text-anchor="end" fill="#58504f">Pivot</text>
+<text x="-14" y="12" font-size="17" text-anchor="end" fill="#58504f">Pivot</text>
 </g></svg><div class="sub">Side view following precession · ⊕ mass center</div>
 </div>
 <div><h2 id="chartTitle">Tilt from vertical over 80 seconds</h2>
@@ -130,7 +166,7 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}code{overflow-wr
 <div class="row"><button id="csv">Save data (.csv)</button><a href="https://raw.githubusercontent.com/VictorSlupic/fixed-pivot-gyroscope/main/Gyroscope.png">Comparison plot</a><span class="sub">Numerical model with illustrative inputs · no measured trajectory</span></div>
 <section class="panel" id="equations" aria-labelledby="eqTitle">
 <div class="row eqHead"><h2 id="eqTitle">Equations of motion</h2><a href="#simulation">Back to controls ↑</a></div>
-<p><a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html">Derive the change in axle height step by step →</a></p>
+<p class="equation-links"><a href="#derivation">Full derivation of the equations of motion ↓</a> <a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html">One-page derivation of the rise →</a></p>
 <p id="eqCase" class="eqCase"></p>
 <p id="eqWhy"></p>
 <div class="row scrub">
@@ -138,22 +174,8 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}code{overflow-wr
 <input id="eqTime" type="range" min="0" max="80" step="0.0001" value="0" aria-label="Inspect equations at time in seconds">
 <output id="eqClock" for="eqTime"></output>
 </div>
-<div class="eqgrid">
-<div>
-<h3>Work transferred to the frame</h3>
-<div class="math"><var>W</var> = (<var>h</var><sub>0</sub>² − <var>h</var>²) / (2<var>J</var>) − <var>Q</var></div>
-<p>Subtract the heat <var>Q</var> from the energy lost by the spinning wheel. Of the work <var>W</var> left over, <var>K</var> goes into the kinetic energy of the frame and the wheel’s motion other than spin. The rest changes the gravitational potential energy.</p>
-<span class="reading" id="eqWork"></span>
-</div>
-<div>
-<h3>Rise above the release position</h3>
-<div class="math">Δ<var>z</var> = (<var>W</var> − <var>K</var> − <var>mg</var> Δ<var>u</var>) / (<var>Mg</var>)</div>
-<p>In <a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html#eq10">equation (10) of the theory</a>, <var>z</var> is the wheel center’s height. The term <var>mg</var> Δ<var>u</var> accounts for the shift of the extra mass relative to that center. It vanishes for a centered or balanced load.</p>
-<span class="reading" id="eqRise"></span>
-</div>
-</div>
 <p class="defs">All vectors use axes fixed to the casing. Axis 3 follows the shaft, axis 1 points down the slope of the rotor at release, and <b>k</b> is the upward vertical in those axes. Bold symbols are vectors. The notation d/d<var>t</var> means rate of change with time.</p>
-<div class="eqgrid">
+<div class="equation-list">
 <div>
 <h3>1 &nbsp; Bearing drag</h3>
 <div class="math"><var>s</var> = <var>h</var>/<var>J</var> − <var>ω</var><sub>3</sub></div>
@@ -183,8 +205,18 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}code{overflow-wr
 <p>As <var>k</var><sub>3</sub> increases, the axle approaches vertical. The chart plots the angle <var>θ</var>. Height uses the whole assembly, so its maximum can occur at a slightly different time.</p>
 <span class="reading" id="eqTilt"></span>
 </div>
+<div>
+<h3>Work transferred to the frame</h3>
+<div class="math"><var>W</var> = (<var>h</var><sub>0</sub>² − <var>h</var>²) / (2<var>J</var>) − <var>Q</var></div>
+<p>Subtract the heat <var>Q</var> from the energy lost by the spinning wheel. Of the work <var>W</var> left over, <var>K</var> goes into the kinetic energy of the frame and the wheel’s motion other than spin. The rest changes the gravitational potential energy.</p>
+<span class="reading" id="eqWork"></span>
 </div>
-<div class="eqgrid">
+<div>
+<h3>Rise above the release position</h3>
+<div class="math">Δ<var>z</var> = (<var>W</var> − <var>K</var> − <var>mg</var> Δ<var>u</var>) / (<var>Mg</var>)</div>
+<p>In <a href="https://victorslupic.github.io/fixed-pivot-gyroscope/why.html#eq10">equation (10) of the theory</a>, <var>z</var> is the wheel center’s height. The term <var>mg</var> Δ<var>u</var> accounts for the shift of the extra mass relative to that center. It vanishes for a centered or balanced load.</p>
+<span class="reading" id="eqRise"></span>
+</div>
 <div><h3>Energy balance</h3>
 <div class="math"><var>T</var> = ½ <b>ω</b><sup>T</sup> 𝒟 <b>ω</b> + <var>h</var><sup>2</sup> / (2<var>J</var>)</div>
 <div class="math"><var>U</var> = <b>K</b> · <b>k</b> &emsp; Δ<var>T</var> + Δ<var>U</var> + <var>Q</var> = 0</div>
@@ -231,6 +263,7 @@ summary{font-weight:650;cursor:pointer}details p{max-width:88ch}code{overflow-wr
 <p>The baseline mass comes from <a href="https://www.youtube.com/watch?v=YbqSemNEw_Q">Experiment 26</a>. The added weight and release angle come from <a href="https://ecency.com/%40mes/mesexperiments-27-spin-friction-can-make-gyroscope-rise-from-steep-70-angle-no-casing-rotation">Experiment 27</a>. See also <a href="https://www.gyroscope.com/images/super/SuperManual9C-EN.pdf#page=7">the nominal rotor specifications</a> and <a href="https://ecency.com/%40mes/mesexperiments-15-gyroscopes-tend-to-rise-until-precession-rate-has-peaked-interesting">the pivot distance estimate</a>. The starting speed, exact load placement, bearing drag and frame geometry are assumptions. The comparison tests a mechanism. The ideal point can pull or push and permits unrestricted rotation, even where a physical stand would collide with the frame.</p>
 <p>Fourth-order Runge–Kutta integrates the angular momentum equations in the frame coordinates. The maximum step is 0.1 ms, reduced at fast frame spin. The graph samples 100 times per second and includes the precise closest point. Axial rates are absolute. The view tracks the axle in its moving vertical plane. The wheel's high-frequency rotation is omitted. All solver code is embedded below in the page source.</p>
 </details>
+<!-- DERIVATION -->
 </main>
 <script>
 /* SOLVER */
@@ -320,7 +353,7 @@ function draw(){
   const ctx=c.getContext('2d');ctx.scale(k,k);
   const span=Math.max(run.summary.maxTilt,dry.summary.maxTilt,bare.summary.maxTilt)>90?180:90;
   const X=t=>36+(w-52)*t/80, Y=d=>18+(h-53)*d/span;
-  ctx.font='12px system-ui';ctx.textBaseline='middle';
+  ctx.font='500 15px "Crimson Pro", Georgia, serif';ctx.textBaseline='middle';
   for(let i=0;i<=6;i++){
     const d=span*i/6;ctx.strokeStyle='#e5dbda';ctx.beginPath();ctx.moveTo(X(0),Y(d));ctx.lineTo(X(80),Y(d));ctx.stroke();
     ctx.fillStyle='#58504f';ctx.textAlign='right';ctx.fillText(d+'°',X(0)-7,Y(d));
@@ -384,4 +417,5 @@ const url=URL.createObjectURL(new Blob([data],{type:'text/csv'}));let a=document
 for(const id of ['spin','angle','drag','load'])el(id).onchange=recompute;
 el('reset').onclick=()=>{for(const [id,v] of Object.entries({spin:10000,angle:70,drag:1,load:'rim'}))el(id).value=v;recompute()};
 window.addEventListener('resize',draw);recompute();
+if(document.fonts) document.fonts.ready.then(draw);
 </script></body></html>
