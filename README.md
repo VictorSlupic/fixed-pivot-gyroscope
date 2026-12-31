@@ -1,5 +1,7 @@
 # Can a gyroscope rise on a fixed pivot?
 
+[Start with the illustrated explanation](https://victorslupic.github.io/fixed-pivot-gyroscope/why.html) · [One-page PDF](https://victorslupic.github.io/fixed-pivot-gyroscope/why.pdf)
+
 [Run the interactive simulation](https://victorslupic.github.io/fixed-pivot-gyroscope/) · [Explore the live equations](https://victorslupic.github.io/fixed-pivot-gyroscope/#equations) · [Inspect the solver](fixed-pivot.js) · [Compare the data](summary.csv)
 
 The model describes a spinning wheel inside a freely turning housing. The support fixes one point $O$ and supplies a force through it. That force does no work and exerts zero torque about $O$. Gravity is the only external torque in this model. The bearing transfers angular momentum between the wheel and the housing.
@@ -30,6 +32,8 @@ node test-app.js
 ```
 
 The first command checks the equations against analytic controls. The second runs the comparison, time-step convergence tests and parameter sweeps. The third embeds the solver in the template `view.html` to generate `index.html` and an identical offline copy, `Gyroscope.html`. The last checks the bundled logic with stand-in controls.
+
+The separate [illustrated guide](why.html) uses the laboratory frame. The simulator expresses the same angular momentum balance in the rotating casing frame, hence the additional coordinate term below. The guide's gravity torque about the axle is the shaft component of the total gravitational torque. The two formulas describe the same force at different levels of detail. The [printable version](why.pdf) can be rebuilt with `python guide.py` using ReportLab and the Windows fonts listed in the script.
 
 ## Equations in the housing frame
 

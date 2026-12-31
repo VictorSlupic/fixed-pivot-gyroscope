@@ -4,6 +4,11 @@ const fs=require('node:fs'),path=require('node:path'), assert=require('node:asse
 const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
 const js=html.split('<script>')[1].split('</script>')[0];
 assert(!html.includes('/* SOLVER */'));
+const guide=fs.readFileSync(path.join(__dirname,'why.html'),'utf8');
+assert(html.includes('fixed-pivot-gyroscope/why.html'));
+assert(guide.includes('href="why.pdf"') && guide.includes('href="./#equations"'));
+assert(!/\d/.test(guide.split('<body>')[1].replace(/<[^>]+>/g,'')), 'Keep the guide free of numeric results');
+assert(fs.readFileSync(path.join(__dirname,'why.pdf')).subarray(0,5).toString()==='%PDF-');
 const pen=new Proxy({},{get:(obj,key)=>obj[key]??(()=>{})});
 const ids=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],{
   style:{},setAttribute(){},getContext:()=>pen,clientWidth:550,clientHeight:250

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why can a gyroscope rise on a fixed pivot?</title>
+<meta name="description" content="A visual explanation of a spinning gyroscope with a weight on one side of its frame.">
+<meta property="og:title" content="Why can a gyroscope rise on a fixed pivot?">
+<meta property="og:description" content="Where the energy comes from, what the rim weight does and why the axle tilts upward.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142e40;background:#f3f6f6;font:16px/1.49 system-ui,sans-serif}
+main{max-width:970px;background:white;margin:20px auto;padding:24px clamp(18px,4vw,48px) 25px;border:1px solid #dfe7e7;border-radius:14px}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;font-weight:600}
+a{color:#006e65;text-underline-offset:3px}
+nav{border-bottom:1px solid #d2e0e0;padding-bottom:15px}
+nav span{display:flex;gap:20px}
+header{display:grid;grid-template-columns:1.75fr 1fr;align-items:center;gap:12px;margin:17px 0}
+.eyebrow{font-size:12px;color:#006e65;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h1{font:normal clamp(31px,3.8vw,42px)/1.12 Georgia,serif;letter-spacing:-.03em;margin:8px 0 12px}
+h2{font-size:20px;letter-spacing:-.02em;margin:0 0 7px;line-height:1.26}
+p,figure{margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+svg{width:100%;height:auto;display:block;font:15px Arial,sans-serif}
+header svg{max-width:330px;justify-self:center}
+figure svg{background:#f1f7f7;border-radius:10px;margin-bottom:14px}
+strong{color:#005c56}
+.law{margin-top:23px;border-block:1px solid #cedddd;padding:17px 0 13px}
+.law h2{margin-bottom:10px}
+.line{display:grid;grid-template-columns:220px 1fr;align-items:center;gap:18px;padding:7px 0}
+.line+.line{border-top:1px solid #e3ebeb}
+.formula{font:21px/1.25 'Cambria Math',Georgia,serif;white-space:nowrap;color:#005c56}
+.line p{font-size:15px}
+.formula b{font-style:italic}
+.formula sub{font-size:65%;line-height:0}
+.test{margin:18px 0 20px}
+footer{font-weight:500;justify-content:flex-start;gap:8px 22px;color:#435e6c}
+@media(max-width:730px){main{margin:0;border:none;border-radius:0}header,.pair,.line{grid-template-columns:minmax(0,1fr)}header svg{max-width:310px}header{margin-bottom:12px}.line{gap:4px;padding-block:12px}.pair{gap:23px}figure svg{max-width:430px;margin-inline:auto}nav{font-size:13px}nav span{gap:12px}}
+@page{size:A4;margin:13mm}
+@media print{body{font-size:10pt;background:white}main{border:0;margin:0;padding:0;max-width:none}nav,footer{display:none}header{grid-template-columns:1.75fr 1fr;margin:0 0 10pt}h1{font-size:24pt}h2{font-size:13pt}.pair{grid-template-columns:1fr 1fr;gap:18pt}.line{grid-template-columns:145pt 1fr;padding:6pt 0;gap:12pt}.line p{font-size:10pt}.formula{font-size:14pt}.test{margin-bottom:0}svg{print-color-adjust:exact}}
+</style></head>
+<body><main>
+<nav><a href="./">← Simulator</a><span><a href="./#equations">Full equations</a><a href="why.pdf">One-page PDF ↓</a></span></nav>
+<header>
+<div>
+<div class="eyebrow">Fixed pivot &nbsp; / &nbsp; Weight on the rim</div>
+<h1>Why can the axle rise?</h1>
+<p id="lead">The pivot stays put. The axle is free to tilt. <strong>The spinning wheel supplies the energy</strong> that lifts the gyroscope’s center of mass.</p>
+</div>
+<svg viewBox="0 0 320 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Side view of a tilted axle. A wheel spins inside a frame supported by a fixed pivot. An arrow shows the axle tipping toward vertical.">
+<line x1="72" y1="156" x2="72" y2="12" stroke="#79949c" stroke-dasharray="4 5" stroke-width="1.5"/>
+<polygon points="50,175 72,147 94,175" fill="#cedce1" stroke="#456375" stroke-width="2"/>
+<line x1="37" y1="176" x2="107" y2="176" stroke="#193d54" stroke-width="4"/>
+<line x1="72" y1="147" x2="248" y2="45" stroke="#193d54" stroke-width="5"/>
+<circle cx="185" cy="82" r="52" fill="none" stroke="#6b8793" stroke-width="5"/>
+<polygon points="158,54 173,45 212,110 197,119" fill="#177b76" stroke="#005c56" stroke-width="2"/>
+<line x1="163" y1="52" x2="202" y2="116" stroke="#79c5b7" stroke-width="3"/>
+<circle cx="185" cy="82" r="7" fill="#f3f6f6" stroke="#193d54" stroke-width="3"/>
+<circle cx="211" cy="127" r="9" fill="#f7ad43" stroke="#975209" stroke-width="2"/>
+<circle cx="72" cy="147" r="7" fill="#193d54" stroke="#ffffff" stroke-width="2"/>
+<polyline points="122,108 116,101 109,96 100,91 92,88 85,87" fill="none" stroke="#00756b" stroke-width="3"/>
+<polygon points="78,86 89,82 87,93" fill="#00756b"/>
+<text x="81" y="71" fill="#006e65">Rise</text>
+<text x="6" y="141" fill="#193d54">Pivot</text>
+<text x="235" y="21" fill="#193d54">Frame</text>
+<polyline points="229,17 218,17 205,34" stroke="#597684" stroke-width="1.4" fill="none"/>
+<text x="248" y="99" fill="#006e65">Wheel</text>
+<line x1="241" y1="95" x2="202" y2="95" stroke="#006e65" stroke-width="1.4"/>
+<text x="208" y="162" fill="#8c4c0c">Rim weight</text>
+<line x1="219" y1="149" x2="213" y2="137" stroke="#975209" stroke-width="1.5"/>
+</svg>
+</header>
+<div class="pair">
+<figure>
+<svg viewBox="0 0 390 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Looking along the axle. Bearing drag turns the frame counterclockwise, lifting the rim weight away from the low point. Gravity pulls it back clockwise with a lever arm x.">
+<text x="17" y="24" font-size="12" font-weight="bold" fill="#486574" letter-spacing="1">LOOKING ALONG THE AXLE</text>
+<circle cx="146" cy="110" r="64" fill="#ffffff" stroke="#768f9b" stroke-width="6"/>
+<circle cx="146" cy="110" r="46" fill="#dcf0eb" stroke="#95c7bb" stroke-width="1.5"/>
+<line x1="146" y1="110" x2="146" y2="176" stroke="#78929d" stroke-width="1.7" stroke-dasharray="4 4"/>
+<line x1="146" y1="110" x2="201" y2="142" stroke="#557485" stroke-width="3"/>
+<line x1="146" y1="142" x2="193" y2="142" stroke="#8c4c0c" stroke-width="1.6"/>
+<text x="159" y="156" fill="#8c4c0c" font-weight="bold">x</text>
+<circle cx="146" cy="110" r="10" fill="#173c4c"/>
+<circle cx="146" cy="110" r="4" fill="#ffffff"/>
+<circle cx="146" cy="174" r="7" fill="#ffffff" stroke="#8c4c0c" stroke-width="2"/>
+<circle cx="201" cy="142" r="10" fill="#f7ad43" stroke="#975209" stroke-width="2"/>
+<polyline points="230,99 227,87 223,76 216,64 208,55 197,45" stroke="#00756b" stroke-width="3.5" fill="none"/>
+<polygon points="189,40 204,42 196,52" fill="#00756b"/>
+<text x="240" y="66" fill="#006e65" font-weight="bold">Bearing drag</text>
+<text x="240" y="85" fill="#006e65">turns the frame</text>
+<line x1="201" y1="152" x2="201" y2="171" stroke="#8c4c0c" stroke-width="2.3"/>
+<polygon points="201,178 196,168 206,168" fill="#8c4c0c"/>
+<text x="184" y="178" fill="#8c4c0c" font-weight="bold">F</text>
+<polyline points="233,145 229,154 224,162 219,170 212,178 205,184" stroke="#a95b0c" stroke-width="3.5" fill="none"/>
+<polygon points="195,191 204,178 211,188" fill="#a95b0c"/>
+<text x="240" y="150" fill="#8c4c0c" font-weight="bold">Gravity</text>
+<text x="240" y="169" fill="#8c4c0c">pulls it back</text>
+<text x="14" y="114" fill="#193d54">Axle</text>
+<line x1="50" y1="110" x2="132" y2="110" stroke="#486574" stroke-width="1.3"/>
+<text x="14" y="182" fill="#193d54">Low point</text>
+<line x1="89" y1="177" x2="136" y2="175" stroke="#486574" stroke-width="1.3"/>
+</svg>
+<figcaption><h2>Why the weight matters</h2>
+<p id="weight">Friction in the bearings slows the wheel and turns the frame. The frame carries the weight away from its low point. Gravity pulls it back. This braking effect can reduce the whole gyro’s angular momentum along the axle.</p></figcaption>
+</figure>
+<figure>
+<svg viewBox="0 0 390 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two angular momentum arrows start at the same point. The later arrow is shorter, so it must point more steeply upward to reach the same dashed height.">
+<text x="17" y="24" font-size="12" font-weight="bold" fill="#486574" letter-spacing="1">TOTAL ANGULAR MOMENTUM</text>
+<line x1="47" y1="66" x2="359" y2="66" stroke="#6a8893" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="67" y1="176" x2="67" y2="48" stroke="#8aa4ac" stroke-width="1.6" stroke-dasharray="4 4"/>
+<polyline points="39,66 30,66 30,176 39,176" stroke="#526f7e" stroke-width="1.8" fill="none"/>
+<line x1="45" y1="176" x2="68" y2="176" stroke="#526f7e" stroke-width="1.4"/>
+<text x="47" y="47" fill="#405e70">Same vertical component</text>
+<line x1="67" y1="176" x2="330" y2="71" stroke="#30526b" stroke-width="4"/>
+<polygon points="343,66 329,78 324,65" fill="#30526b"/>
+<polyline points="67,147 75,148 83,152 89,157 94,165" stroke="#4a687b" stroke-width="1.5" fill="none"/>
+<text x="99" y="144" fill="#30526b" font-size="17">φ</text>
+<line x1="67" y1="176" x2="119" y2="77" stroke="#00756b" stroke-width="4.5"/>
+<polygon points="125,66 124,83 111,76" fill="#00756b"/>
+<circle cx="67" cy="176" r="5" fill="#173c4c"/>
+<text x="135" y="89" fill="#006e65" font-weight="bold">Later</text>
+<text x="135" y="108" fill="#006e65">shorter</text>
+<text x="274" y="120" fill="#30526b" font-weight="bold">Earlier</text>
+<text x="274" y="139" fill="#30526b">longer</text>
+<text x="117" y="181" fill="#486574" font-size="14">The axle itself stays the same length.</text>
+</svg>
+<figcaption><h2>Why the axle tips up</h2>
+<p id="tilt">Picture angular momentum as an arrow pointing nearly along the axle. Gravity pulls straight down, so the vertical part of that arrow stays fixed. As the arrow shortens, it must point more upright to reach the same dashed line.</p></figcaption>
+</figure>
+</div>
+<section class="law">
+<h2>Newton-Euler mechanics for this model</h2>
+<div class="line"><div class="formula"><i>τ</i><sub>b</sub> = <i>β</i> (<i>Ω</i> − <i>ω</i>)</div>
+<p id="drag"><strong>Bearing drag.</strong> The wheel and frame spin at rates <i>Ω</i> and <i>ω</i> about the axle. We model the twist on the frame as their speed difference times a drag coefficient <i>β</i>. The wheel feels the opposite twist.</p></div>
+<div class="line"><div class="formula"><i>τ</i><sub>axle</sub> = −<i>Fx</i></div>
+<p id="brake"><strong>Gravity about the axle.</strong> <i>F</i> is the part of gravity’s pull on the rim weight that lies in the wheel’s plane. The sideways offset <i>x</i> gives it leverage. The minus sign means a twist back toward the low point.</p></div>
+<div class="line"><div class="formula">d<b>H</b>/d<i>t</i> = <b>r</b> × <b>W</b></div>
+<p id="torque"><strong>External torque.</strong> The total weight <i>W</i> acts at the center of mass, a vector <i>r</i> from the pivot. The support force has no lever arm. Only gravity changes the total angular momentum <i>H</i> about the pivot.</p></div>
+<div class="line"><div class="formula"><i>H</i><sub>vertical</sub> = |<b>H</b>| cos <i>φ</i></div>
+<p id="angle"><strong>Geometry.</strong> The arrow’s length is |<i>H</i>|. Its angle from vertical is <i>φ</i>. A fast-spinning gyro’s axle can wobble around this arrow. The drawing shows the overall trend.</p></div>
+<div class="line"><div class="formula">−Δ<i>T</i> = <i>Mg</i> Δ<i>z</i> + <i>Q</i></div>
+<p id="energy"><strong>Energy.</strong> The drop in kinetic energy <i>T</i> pays for lifting the center of mass and for heat <i>Q</i> in the bearings. <i>M</i> is total mass, <i>g</i> is gravitational acceleration and Δ<i>z</i> is the rise in height.</p></div>
+</section>
+<p class="test" id="test"><strong>Try moving the same weight onto the axle.</strong> Gravity then has no leverage around the axle. With the same bearing drag, the sustained rise disappears in this model.</p>
+<footer><a href="./">Try the comparison</a><a href="./#equations">See the full model</a><a href="https://ocw.mit.edu/courses/16-07-dynamics-fall-2009/99f271d601bb3d9d04e8b8ce0c73cb7a_MIT16_07F09_Lec30.pdf">MIT mechanics notes</a></footer>
+</main></body></html>
